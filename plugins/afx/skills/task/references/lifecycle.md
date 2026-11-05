@@ -7,7 +7,7 @@
 | Action | Precondition                       | Check                      |
 | ------ | ---------------------------------- | -------------------------- |
 | `plan` | `design.md` status == `Approved`   | Read design.md frontmatter |
-| `code` | Standard `tasks.md` or `type: DASH` exists with task `{id}` | Read the resolved task artifact |
+| `code` | Standard `tasks.md`, `type: DASH`, or approved `type: SPRINT` exists with task `{id}` | Read the resolved task artifact and any Blueprint context |
 
 Before planning, the agent **MUST**:
 
@@ -62,7 +62,7 @@ After completing any action that modifies a resolved task artifact (`tasks.md` o
    - **Files Modified**: Comma-separated list, or `-` if no files changed
    - **Agent/Human**: `[x]` for who performed, `[]` for pending human review
 
-10. **`@see` Annotations (code subcommand only)**: Add `@see` links at the **class and function level** via JSDoc on exported classes, interfaces, and functions. Line-level annotations ONLY when a specific line implements a non-obvious requirement. **CRITICAL ANTI-PATTERN**: Do NOT dump blanket `@see` links at the top of the file. Do NOT annotate every line.
+10. **Traceability (code subcommand only)**: In normal in-repository mode, add `@see` links at the **class and function level** via JSDoc on exported classes, interfaces, and functions. In Blueprint external mode, record equivalent source-to-artifact links in the Blueprint trace store and make no trace-only source edit. Line-level inline annotations are only for a non-obvious requirement. **CRITICAL ANTI-PATTERN**: Do NOT dump blanket `@see` links at the top of the file. Do NOT annotate every line.
     - **Full path required**: Always use `docs/specs/{feature}/design.md`, never shorthand like `design.md` or `spec.md`
     - **Node IDs only**: After the file path, only use bracket-wrapped IDs: `[DES-UI]`, `[FR-12]`, `[NFR-1]`. Never append subsection numbers (e.g., `3.5.0.1`) — the code lens parser cannot parse them
     - **Format**: `@see docs/specs/{feature}/design.md [DES-UI]` — path + space + Node ID(s). Multiple Node IDs space-separated: `[FR-1] [FR-2]`

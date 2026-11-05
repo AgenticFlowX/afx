@@ -9,11 +9,14 @@
 1. **Resolve the task artifact**
    - **Standard SDD:** `tasks.md` containing the selected `### N.N` task group.
    - **Dash:** `<feature>.md` with `type: DASH` containing the selected `### N.N` task group.
+   - **Sprint:** `<feature>.md` with `type: SPRINT`, all three approvals `Approved`, and the selected `#### N.N` task group.
+   - When `AFX_BLUEPRINT_CONTEXT_JSON` is present, load `blueprint-policy.md` and validate its roots, IDs, revision and policy before coding.
    - Reject any other single-document type rather than guessing.
 
 2. **Load Context**
    - **Standard SDD:** read the selected task group, its mapped requirements/design anchors, and only the relevant sections of `spec.md` and `design.md`.
    - **Dash:** read frontmatter, Purpose, the selected task group and criteria, file scope, dependencies, and Work Sessions. Do not require or invent `spec.md`/`design.md`.
+   - **Sprint:** read its Spec, Design, selected task group and Work Sessions from the same approved document.
    - Read existing source code to understand current patterns and architecture.
 
 3. **Implement**
@@ -32,7 +35,11 @@ During implementation, if you discover that the requested logic fundamentally co
 3. **Escalate:** Stop execution and prompt the user: _"I've hit a logic conflict with the design. See `journal.md` for my analysis. We need to update the design via `/afx-design` or `/afx-spec` before I can continue coding this task."_
 4. **Resume:** Once the user updates the source of truth, resume the `/afx-task code {id}` command.
 
-5. **Add `@see` Annotations** (class and function level):
+5. **Apply traceability policy**:
+
+   In normal in-repository mode, add `@see` annotations as below. In Blueprint external mode, do not edit the code checkout merely to add trace markers; append the source repository/path/symbol-or-range → artifact path/anchor association to the Blueprint trace store under the declared artifact root instead. A repository instruction that mandates inline annotations is a blocking policy conflict until explicitly resolved.
+
+   **Inline-mode `@see` annotations** (class and function level):
 
    ```typescript
    /**
@@ -69,4 +76,4 @@ During implementation, if you discover that the requested logic fundamentally co
 
    - Update `updated_at`.
    - For standard SDD, annotate against `tasks.md [N.N]` plus relevant FR/DES nodes.
-   - For Dash, annotate against `docs/specs/<feature>/<feature>.md [N.N]`; do not invent FR/DES nodes.
+   - For Dash or Sprint, trace against `docs/specs/<feature>/<feature>.md [N.N]`; do not invent FR/DES nodes. In Blueprint external mode, this association belongs in the external trace store.
