@@ -19,6 +19,21 @@
 
 set -e
 
+# Read-only context dispatch must happen before installer defaults, target creation or downloads.
+if [[ "${1:-}" == "context" ]]; then
+    shift
+    AFX_CONTEXT_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+    if ! command -v node >/dev/null 2>&1; then
+        echo "AFX context requires Node.js 18+; no installation was performed." >&2
+        exit 2
+    fi
+    if [[ ! -f "$AFX_CONTEXT_ROOT/scripts/blueprint-context.mjs" || ! -f "$AFX_CONTEXT_ROOT/assets/contracts/blueprint/validate.cjs" ]]; then
+        echo "AFX context requires the full AFX checkout/archive with its helper and offline contract assets. No installation was performed." >&2
+        exit 2
+    fi
+    exec node "$AFX_CONTEXT_ROOT/scripts/blueprint-context.mjs" "$@"
+fi
+
 # ============================================================================
 # Section 1: Constants & Colors
 # ============================================================================
@@ -129,6 +144,7 @@ AFX Installer — install or update AFX in a project
 
 Usage: ./afx-cli [OPTIONS] [target-project-path]
        ./afx-cli example <name> [target-dir]
+       ./afx-cli context --blueprint <folder> --code-root <checkout> [--sprint <id>]
 
 Options:
   --update          Update existing AFX installation
