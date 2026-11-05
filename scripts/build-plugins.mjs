@@ -22,6 +22,8 @@ const catalog = JSON.parse(readFileSync(join(ROOT, 'skills.json'), 'utf8'));
 const version = catalog.version || '0.0.0';
 const AUTHOR = { name: 'AgenticFlowX', email: 'noreply@agenticflowx.dev' };
 const REPO_URL = 'https://github.com/AgenticFlowX/afx';
+const SUPPORT_URL = `${REPO_URL}/issues`;
+const PRIVACY_POLICY_URL = `${REPO_URL}/blob/main/PRIVACY.md`;
 const MARKETPLACE_NAME = 'afx';
 const LICENSE = readFileSync(join(ROOT, 'LICENSE'), 'utf8');
 // The core workflow pack; listed first, add-ons after it.
@@ -169,9 +171,9 @@ ${commands}
 
 Skills can read project files and write local artifacts containing participant names, account handles, or contributor information. AFX operates no hosted backend for these plugins and retains no project data on an AFX service. Your workspace, repository history, agent host, and any external services have their own storage and retention controls.
 
-When you request task synchronization, Git operations, or a release, the agent may send issue content, commits, tags, release notes, and assets to GitHub using your existing authentication. Research may send queries through your host's browser or connected services; project commands may contact services configured by your project. Follow the host's permission controls and review content before approving transfers. See the [privacy and data-handling statement](${plugin.privacyPolicyUrl}) for details.
+When you request task synchronization, Git operations, or a release, the agent may send issue content, commits, tags, release notes, and assets to GitHub using your existing authentication. Research may send queries through your host's browser or connected services; project commands may contact services configured by your project. Follow the host's permission controls and review content before approving transfers. See the [privacy and data-handling statement](${PRIVACY_POLICY_URL}) for details.
 
-For help, use [AFX support](${plugin.supportUrl}). Do not include secrets or sensitive personal data in public issues.
+For help, use [AFX support](${SUPPORT_URL}). Do not include secrets or sensitive personal data in public issues.
 
 ## Source and license
 
@@ -219,9 +221,6 @@ for (const pack of parsedPacks) {
     author: AUTHOR,
     homepage: `${REPO_URL}#readme`,
     repository: REPO_URL,
-    documentationUrl: `${REPO_URL}#readme`,
-    supportUrl: `${REPO_URL}/issues`,
-    privacyPolicyUrl: `${REPO_URL}/blob/main/PRIVACY.md`,
     license: catalog.license || 'MIT',
     keywords: [...keywords].slice(0, 12),
     skills: './skills/',

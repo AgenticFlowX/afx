@@ -34,14 +34,14 @@ test('generated plugins bundle listing assets without broad shell pre-approvals'
     assert.equal(manifest.name, entry.name);
     assert.equal(manifest.version, marketplace.metadata.version);
     assert.equal(entry.version, undefined, `${entry.name}: plugin.json owns the version`);
-    assert.equal(manifest.documentationUrl, 'https://github.com/AgenticFlowX/afx#readme');
-    assert.equal(manifest.supportUrl, 'https://github.com/AgenticFlowX/afx/issues');
-    assert.equal(manifest.privacyPolicyUrl, 'https://github.com/AgenticFlowX/afx/blob/main/PRIVACY.md');
-    assert.ok(readme.includes(manifest.supportUrl), `${entry.name}: accessible support link`);
-    assert.ok(readme.includes(manifest.privacyPolicyUrl), `${entry.name}: accessible privacy link`);
+    assert.equal(manifest.homepage, 'https://github.com/AgenticFlowX/afx#readme');
+    assert.equal(manifest.repository, 'https://github.com/AgenticFlowX/afx');
+    assert.ok(readme.includes('https://github.com/AgenticFlowX/afx/issues'), `${entry.name}: accessible support link`);
+    assert.ok(readme.includes('https://github.com/AgenticFlowX/afx/blob/main/PRIVACY.md'), `${entry.name}: accessible privacy link`);
     assert.match(readme, /send issue content, commits, tags, release notes, and assets to GitHub/, `${entry.name}: external transfer disclosure`);
     for (const field of ['documentationUrl', 'supportUrl', 'privacyPolicyUrl']) {
-      assert.equal(entry[field], undefined, `${entry.name}: directory metadata belongs in plugin.json`);
+      assert.equal(manifest[field], undefined, `${entry.name}: unsupported plugin field is omitted`);
+      assert.equal(entry[field], undefined, `${entry.name}: unsupported marketplace field is omitted`);
     }
     const icon = readFileSync(join(pluginRoot, '.claude-plugin/icon.png'));
     assert.deepEqual(icon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
