@@ -30,6 +30,7 @@ Start with `/afx:hello` to verify the install. In a new project, use `/afx:scaff
 - `/afx:next`
 - `/afx:scaffold`
 - `/afx:adr`
+- `/afx:blueprint`
 - `/afx:discover`
 - `/afx:research`
 - `/afx:hello`

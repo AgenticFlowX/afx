@@ -57,9 +57,10 @@ assert_equal \
     "$hello_summary_count" \
     "a shared default skill must appear once in the install summary"
 assert_contains \
-    "Synced 18 skill(s)" \
+    "Synced 19 skill(s)" \
     "$local_output" \
     "the sync summary must count unique default skills"
+assert_file "$local_target/.agents/skills/afx-blueprint/SKILL.md" "the default workflow pack installs the Blueprint entry point"
 
 # Simulate an upstream standard skill previously fetched by the QA pack. A
 # local/offline refresh cannot re-download it, so it must preserve the cache,

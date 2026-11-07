@@ -19,6 +19,17 @@
 
 set -e
 
+# Blueprint check is read-only and must never enter installer dispatch.
+if [[ "${1:-}" == "blueprint" ]]; then
+    shift
+    AFX_BLUEPRINT_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+    if ! command -v node >/dev/null 2>&1 || [[ ! -f "$AFX_BLUEPRINT_ROOT/scripts/blueprint-check.mjs" ]]; then
+        echo "AFX Blueprint requires Node.js and the full AFX checkout; no installation was performed." >&2
+        exit 2
+    fi
+    exec node "$AFX_BLUEPRINT_ROOT/scripts/blueprint-check.mjs" "$@"
+fi
+
 # Read-only context dispatch must happen before installer defaults, target creation or downloads.
 if [[ "${1:-}" == "context" ]]; then
     shift

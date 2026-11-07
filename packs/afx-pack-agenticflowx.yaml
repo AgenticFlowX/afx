@@ -30,6 +30,7 @@ includes:
       # Setup & discovery
       - afx-scaffold    # Scaffold spec directories, research docs, and ADRs
       - afx-adr         # ADR management — create, review, list, supersede
+      - afx-blueprint   # Optional project understanding, change checks and reviewed handoff
       - afx-discover    # Project discovery (infra, scripts, tools)
       - afx-research    # Research workflow and promotion pipeline
       - afx-hello       # Environment diagnostics and installation verification
