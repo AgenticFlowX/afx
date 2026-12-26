@@ -20,7 +20,7 @@ Run `node capacity.mjs budget demo personal /path/to/private/usage.json`. Keep a
 
 ```json
 [
-  { "provider": "demo", "account": "personal", "window": "weekly", "source": "manual", "observed": "2026-05-04T09:55:00Z", "reset": "2026-05-05T10:00:00Z", "remaining": 12, "reserve": 10 }
+  { "provider": "demo", "account": "personal", "window": "weekly", "source": "manual", "observed": "2026-05-04T09:55:00.000Z", "reset": "2026-05-05T10:00:00.000Z", "remaining": 12, "reserve": 10 }
 ]
 ```
 

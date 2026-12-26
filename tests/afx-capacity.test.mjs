@@ -40,15 +40,15 @@ test('expired claims can be replaced without a stale owner releasing the new cla
 });
 
 test('usage is scoped, timestamped and independent of token counts', () => {
-  const now = Date.parse('2026-05-04T10:00:00Z');
+  const now = Date.parse('2026-05-04T10:00:00.000Z');
   const report = { provider: 'demo', account: 'test', window: 'weekly', source: 'manual',
-    observed: '2026-05-04T09:55:00Z', reset: '2026-05-05T10:00:00Z', remaining: 10, reserve: 10 };
+    observed: '2026-05-04T09:55:00.000Z', reset: '2026-05-05T10:00:00.000Z', remaining: 10, reserve: 10 };
   const read = (delta = {}) => budget('demo', 'test', [{...report, ...delta}], now);
   assert.deepEqual(read(), { daily: 'unknown', weekly: 'reserve' });
   assert.equal(read({remaining: 0}).weekly, 'exhausted');
   assert.equal(read({remaining: 11}).weekly, 'available');
   for (const delta of [{account: 'other'}, {source: ''}, {provider: 'other'}, {remaining: null},
-    {observed: '2026-04-01T00:00:00Z'}, {reset: '2026-05-04T10:00:00Z'}, {remaining: undefined, tokens: 2}]) {
+    {observed: '2026-04-01T00:00:00.000Z'}, {reset: '2026-05-04T10:00:00.000Z'}, {remaining: undefined, tokens: 2}]) {
     assert.equal(read(delta).weekly, 'unknown');
   }
 });
