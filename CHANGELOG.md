@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add an opt-in `afx-setup` skill to check, install and roll back user-level Codex and Claude Code skills from a reviewed workflow checkout.
 - Add a portable project profile, a read-only instruction comparison and guidance for checking skill discovery in VS Code.
 - Keep link checks read-only, distinguish static matches from observed behaviour and gate task records on current evidence.
 - Support opt-in VS Code worktree tracking with a bundled JSONC helper in the Dev pack.

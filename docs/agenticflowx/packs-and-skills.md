@@ -8,6 +8,8 @@ Skills are grouped into **Packs** — curated bundles of related skills that you
 
 ---
 
+For a user-level install across projects, use the optional [AFX setup skill](../../examples/engineering-profiles/setup.md). It runs separately from the seven packs and leaves project files alone.
+
 ## The Pack System
 
 A pack is a YAML manifest listing which skills to install and where to source them. Sources can be the AFX repo, Anthropic's skills repo, OpenAI's skills repo, or any public GitHub repo.
