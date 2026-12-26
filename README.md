@@ -107,6 +107,8 @@ The default install scope is **user**, so the plugin is available across project
 
 Ask the QA pack to edit a note, click Save and reopen it. Can it catch a success message that hides a lost edit? The [RoomLedger walkthrough](examples/agent-led-acceptance/README.md) includes a disposable example and direct setup for Claude Code and Codex. Interactive checks need a host with browser controls.
 
+Use the [engineering profile](examples/engineering-profiles/README.md) to adapt the example, compare installed instructions and prepare an independent handoff.
+
 #### Claude Desktop or Cowork
 
 In Claude, open **Customize → Plugins → Add plugin → Add marketplace → Add from a repository**. Enter `AgenticFlowX/afx` (or `https://github.com/AgenticFlowX/afx`) and select **Sync**. Once the seven plugins appear, open **Afx** and select **Add**. An enabled Afx switch confirms installation; the core plugin contains 18 skills.
