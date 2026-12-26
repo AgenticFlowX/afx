@@ -491,12 +491,7 @@ Next: /afx-task plan user-authentication
 
 ## Related Commands
 
-### From Other Commands → `/afx-design`
-
 - `/afx-spec approve` → Suggest `/afx-design refine <name>`
 - `/afx-check links` → Suggest `/afx-design validate <name>` for design link check
-
-### From `/afx-design` → Other Commands
-
 - `/afx-design approve` → Suggest `/afx-task refine <name>`
 - `/afx-design review` (issues found) → Suggest `/afx-design validate <name>` after fixes
