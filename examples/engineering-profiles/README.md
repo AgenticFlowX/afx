@@ -2,6 +2,8 @@
 
 Start with a disposable checkout. Pick one delivery path per skill and host. Try [RoomLedger](../agent-led-acceptance/README.md) for a web project. For a native app, specify the executable, isolated data directory, required OS controls and a reversible change.
 
+For user-level skills, see [Set up AFX for Codex and Claude Code](setup.md).
+
 ## Project instructions
 
 Adapt this block in the project's existing instructions. Keep shared rules in one reviewed file. Point AGENTS.md and CLAUDE.md to it in plain language if the host can read it. Keep account details, machine limits, local paths and test data private.

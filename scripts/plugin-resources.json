@@ -1,4 +1,8 @@
 {
+  "setup/afx-setup": [
+    "scripts/setup.mjs",
+    "scripts/snapshot.mjs"
+  ],
   "dev/afx-git-workflow": [
     "scripts/tracker.mjs"
   ],

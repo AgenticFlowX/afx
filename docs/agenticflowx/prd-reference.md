@@ -4,7 +4,7 @@ type: FRAMEWORK
 owner: "@rix"
 version: "1.0"
 created_at: "2026-03-31T00:00:00.000Z"
-updated_at: "2026-03-31T00:00:00.000Z"
+updated_at: "2026-12-26T22:03:26.000Z"
 tags: ["framework", "prd", "reference", "templates"]
 ---
 
@@ -423,6 +423,8 @@ depends_on:
 | `/afx-discover` | Codebase inventory and discovery                                    |
 | `/afx-hello`    | Environment diagnostics                                             |
 | `/afx-help`     | Command reference                                                   |
+
+The optional [afx-setup skill](../../examples/engineering-profiles/setup.md) manages user-level skills separately from project artifacts. Use `check` to preview changes, `install` or `update` to apply a reviewed workflow revision, and `rollback` to undo the last link change.
 
 ---
 
