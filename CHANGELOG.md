@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Teach `afx-git-workflow` to honour project hooks, default to a Conventional Commits title and close only verified work.
 - Reject unlisted skill resources, symlinks and invalid plugin destinations before replacing generated output.
 - Add an optional local capacity example with expiring build reservations and separate daily and weekly usage checks.
 - Add `afx-agent-led-acceptance` to the optional QA pack with a disposable RoomLedger example, evidence review and cleanup guidance. Keep QA strategy and test planning read-only.

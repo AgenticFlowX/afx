@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Apply advanced git techniques — interactive rebase, cherry-pick, bisect for bug hunting, worktree workflows, and recovery from mistakes like force-push or lost commits
+description: Prepare focused Conventional Commits, follow repository hooks, reconcile verified tasks, manage worktrees and recover Git history. Use for commit preparation, branch operations and Git status.
 license: MIT
 metadata:
   afx-owner: "@rix"
@@ -9,40 +9,28 @@ metadata:
 
 # AFX Git Workflow
 
-Advanced git techniques for clean history and confident recovery.
+Start with the repository that owns the change. A status or review request is read-only. Report the current branch, changes, evidence and blockers without staging, committing, running hooks or starting new checks.
 
 > Adapted from [antigravity-awesome-skills](https://github.com/anthropics/awesome-claude-code-skills) (MIT). Original: `git-advanced-workflows` by community contributors.
 
-## Activation
+## Before a commit
 
-Use this skill when you need to:
+1. Confirm permission for the requested Git operation. Check the working directory, branch, upstream and linked worktrees. Inspect the staged, unstaged and untracked changes separately. A commit does not authorise a push, release or issue closure.
+2. Read the applicable project instructions, contribution guide, commit template, commitlint, changelog rules and branch policy. Inspect `git config --show-origin --get core.hooksPath` and `git rev-parse --git-path hooks`. Follow required scopes, trailers, signing and review rules. Consult recent accepted commits when documentation is silent.
+3. Match each in-scope change to the exact task and required checks. Reuse evidence only for the same inputs and revision. Hand implementation or missing checks to the project workflow. Keep private task references out of public history.
+4. Reconcile only verified task criteria in the owning artifact. Preserve Human cells and partial work. Include required task and changelog changes when they belong in this repository. A pending CI or review gate stays pending.
 
-- Clean up commit history before merging — _"Clean up my commit history"_
-- Find which commit introduced a bug — _"Find which commit broke this"_
-- Recover from git mistakes — _"How do I recover from this git mistake?"_
-- Manage complex branch workflows — _"Help me manage these branches"_
+## Commit and verify
 
-## Execution Contract (STRICT)
+- Default to a **title only** in Conventional Commits format, for example `fix(qa): detect lost edits after save`. Use the project's allowed types and scopes. Include a body, breaking change declaration, sign-off or attribution only if required or requested. Omit generated summaries and unsolicited co-author trailers.
+- Stage explicit paths or reviewed hunks. Review the exact proposed diff and check whitespace. Preserve unrelated staged work. For entirely in-scope files, `git commit --only -m "..." -- file` commits the working copy of that path. Never use it for a path with mixed edits. Stop if the change cannot be isolated safely.
+- Let Git run its configured hooks normally. Never bypass hooks or change configuration to force success. After failure or automatic edits, inspect both diffs, record the failure, correct only the cause and repeat affected checks. Do not report a failed commit as delivered.
+- Confirm the resulting revision, message, changed paths and remaining index. Close only tasks with all required gates passed. Record Agent evidence once using the project workflow. Preserve human approval and leave external issues to the authorised issue or merge process.
+- Before an authorised push, inspect **all** outgoing commits and the current remote head. Stop on unrelated history, changes since review or protection conflicts. Verify the pushed revision and CI before claiming delivery.
 
-### Allowed
+## History operations
 
-- Read/list/search files anywhere in workspace
-- Run git operations (rebase, cherry-pick, bisect, stash, reset)
-- Modify git history with user confirmation
-
-### Forbidden
-
-- Create/modify/delete source code in application directories
-- Run build/test/deploy/migration commands
-- Force-push without explicit user confirmation
-
-If code changes are requested, respond with:
-
-```text
-Out of scope for afx-git-workflow (git operations mode). Use /afx:task code to modify source code.
-```
-
----
+Use the following examples only for the requested operation on an identified branch. Preserve existing changes. Rewriting history, dropping commits and force-pushing require explicit permission. Never run a reset, clean or stash as routine preparation.
 
 ## Interactive Rebase
 
@@ -97,19 +85,6 @@ git checkout HEAD@{3}             # go back 3 operations
 git branch recovery HEAD@{5}     # rescue "lost" commits
 ```
 
-## Commit Message Convention
+## Report
 
-```
-type(scope): short description
-
-Body explaining why, not what.
-
-Co-authored-by: name <email>
-```
-
-Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`
-
-## Output
-
-Always end your response with:
-> AFX skill: `afx-git-workflow`
+Lead with the result and revision if one exists. List verified tasks, remaining work, failed hooks or pending CI and the next owner. Keep the response short.

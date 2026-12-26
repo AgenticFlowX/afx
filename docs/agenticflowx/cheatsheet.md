@@ -8,6 +8,8 @@ tags: [afx, reference, cheatsheet]
 
 > One-page reference for the AgenticFlowX workflow.
 
+With the optional Dev pack, ask `afx-git-workflow` to prepare a focused commit. It follows the repository's hook and changelog rules, defaults to a Conventional Commits title and leaves partial tasks open.
+
 ## The Golden Rule
 
 | Command     | When to use         |
