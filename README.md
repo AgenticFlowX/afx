@@ -93,7 +93,7 @@ The default install scope is **user**, so the plugin is available across project
 | :---------------------- | :----- | :------------------------------------------------------- |
 | `afx@afx`               | 18     | **Core** — spec, design, task, sprint, session, and more |
 | `afx-dev@afx`           | 5      | Clean code, TDD, git workflows, debugging, patterns      |
-| `afx-qa@afx`            | 2      | QA methodology, spec test planning                       |
+| `afx-qa@afx`            | 4      | Agent-led acceptance, UI checks, QA strategy and plans   |
 | `afx-security@afx`      | 2      | OWASP Top 10 review, security audit                      |
 | `afx-architect@afx`     | 2      | Deep research, architecture patterns                     |
 | `afx-product-owner@afx` | 1      | Product discovery, prioritization, PRDs                  |
@@ -102,6 +102,10 @@ The default install scope is **user**, so the plugin is available across project
 > **Command form differs by install method.** Plugins namespace by plugin name, so the redundant prefix is dropped: `/afx-spec` becomes `/afx:spec`, `/afx-task` becomes `/afx:task`. Add-on packs follow the same rule — `/afx-tdd` becomes `/afx-dev:tdd`. The command word is identical either way; only the separator changes. Documentation throughout this repo uses the `afx-cli` form.
 >
 > Avoid loading the same AFX skills through both installation methods in the same agent. Using the CLI for Codex or another coding agent and the plugin for Claude in the same project is supported.
+
+#### Try agent-led acceptance
+
+Ask the QA pack to edit a note, click Save and reopen it. Can it catch a success message that hides a lost edit? The [RoomLedger walkthrough](examples/agent-led-acceptance/README.md) includes a disposable example and direct setup for Claude Code and Codex. Interactive checks need a host with browser controls.
 
 #### Claude Desktop or Cowork
 

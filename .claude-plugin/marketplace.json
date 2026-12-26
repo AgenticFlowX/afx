@@ -98,7 +98,7 @@
     {
       "name": "afx-qa",
       "source": "./plugins/afx-qa",
-      "description": "QA Engineer role pack — testing, review, and quality assurance",
+      "description": "Agent-led testing and acceptance, QA strategy and test planning",
       "author": {
         "name": "AgenticFlowX"
       },
@@ -106,14 +106,16 @@
       "keywords": [
         "afx",
         "agenticflowx",
+        "acceptance",
         "qa",
+        "ui",
+        "evidence",
         "testing",
+        "recovery",
         "test-strategy",
         "bug-triage",
         "coverage",
-        "test-planning",
-        "spec-tracing",
-        "acceptance-criteria"
+        "test-planning"
       ]
     },
     {

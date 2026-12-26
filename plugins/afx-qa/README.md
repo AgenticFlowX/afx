@@ -1,6 +1,6 @@
 # AgenticFlowX — afx-qa
 
-QA Engineer role pack — testing, review, and quality assurance
+Agent-led testing and acceptance, QA strategy and test planning
 
 This plugin contains AgenticFlowX skills for AI-assisted software development. The skills provide instructions and reference material for work in your project; they do not install the AFX command-line tool or the VS Code extension. The complete skill files and their supporting resources are included in this folder.
 
@@ -17,8 +17,10 @@ This role pack can be used alongside `afx@afx`, the core spec-driven workflow pl
 
 ## Skills
 
+- `/afx-qa:agent-led-acceptance`
 - `/afx-qa:qa-methodology`
 - `/afx-qa:spec-test-planning`
+- `/afx-qa:ui-acceptance`
 
 ## Data handling and external services
 

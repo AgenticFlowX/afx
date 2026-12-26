@@ -5,6 +5,13 @@ All notable changes to AFX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add `afx-agent-led-acceptance` to the optional QA pack with a disposable RoomLedger example, evidence review and cleanup guidance. Keep QA strategy and test planning read-only.
+- Add `afx-ui-acceptance` to the QA pack for hands-on browser and desktop checks, with separate verdicts for each target and acceptance criterion.
+
 ## [2.7.4] - 2026-10-20
 
 ### Added

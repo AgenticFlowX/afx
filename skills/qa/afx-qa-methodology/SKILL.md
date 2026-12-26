@@ -1,6 +1,6 @@
 ---
 name: afx-qa-methodology
-description: Plan and execute QA workflows — build test strategies, triage bugs by severity, map test coverage to spec requirements, and ensure quality gates pass
+description: Plan QA strategy, triage bugs and map coverage to requirements. Read-only. Use for strategy and gap analysis before an acceptance run.
 license: MIT
 metadata:
   afx-owner: "@rix"
@@ -31,11 +31,7 @@ Use this skill when you need to:
 - Create/modify/delete any files
 - Run build/test/deploy/migration commands
 
-If implementation is requested, respond with:
-
-```text
-Out of scope for afx-qa-methodology (read-only planning mode). Use /afx-dev test to write tests.
-```
+For an authorised run, recommend the installed `/afx-agent-led-acceptance` skill if available. If implementation is requested, hand off to the project’s development workflow.
 
 ---
 
@@ -43,13 +39,9 @@ Out of scope for afx-qa-methodology (read-only planning mode). Use /afx-dev test
 
 ### Test Strategy
 
-1. **Read the spec first** — always check `docs/specs/{feature}/spec.md` for acceptance criteria
-2. **Link tests to requirements** — every test file must include `@see` annotations:
-```
-@see docs/specs/{feature}/spec.md#FR-{n}
-@see docs/specs/{feature}/tasks.md#2.1-task-slug
-```
-3. **Two-stage verification** — mark tasks `[x]` in agent column, leave human column for reviewer
+1. Read the relevant specification, sprint or supplied criteria.
+2. **Link tests to requirements** — cite the project’s existing identifiers in the plan. Respect its traceability rules and private document boundaries.
+3. **Two-stage verification** — identify missing agent evidence and human review. Leave both columns unchanged.
 4. **Coverage mapping** — identify untested requirements and flag gaps
 
 ### Bug Triage
@@ -60,13 +52,8 @@ Out of scope for afx-qa-methodology (read-only planning mode). Use /afx-dev test
 
 ### AFX Integration
 
-<!-- @afx:provider-commands -->
-- Use `/afx-check path` to verify execution flow from UI to DB
-- Use `/afx-task verify` to verify test coverage against spec
-<!-- @afx:/provider-commands -->
-- Follow the spec → design → tasks → code traceability chain
+Use requirement and task IDs where available. When core is installed, distinguish structural path tracing from observed runtime outcomes. Keep verification and task updates outside planning.
 
 ## Output
 
-Always end your response with:
-> AFX skill: `afx-qa-methodology`
+Summarize risks, coverage gaps and the highest-priority check.

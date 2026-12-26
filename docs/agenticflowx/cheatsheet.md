@@ -104,6 +104,10 @@ These six commands cover 90% of the workflow:
 
 ## Phase 5: Verify (Quality Gates)
 
+Use [`afx-agent-led-acceptance`](../../examples/agent-led-acceptance/README.md) for a full run. Try “Verify Save and Cancel, check persistence after reopening and report any gaps.” Ask for status only to review previous evidence without starting the app.
+
+With the QA pack installed, use `afx-ui-acceptance` for interactive verification. Try “Check the discard flow in Storybook and the app. Report each target separately.”
+
 **Gate 1 (Blocking)**: `/afx-check path` must pass before marking complete.
 
 | Goal              | Command                      | Notes                                   |

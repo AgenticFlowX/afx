@@ -1,6 +1,6 @@
 ---
 name: afx-spec-test-planning
-description: Generate test plans from specifications — extract testable requirements, map acceptance criteria to test cases, and detect coverage gaps between spec and implementation
+description: Derive a read-only test plan from a specification, sprint or supplied acceptance criteria. Map criteria to assertions and identify gaps without running tests.
 license: MIT
 metadata:
   afx-owner: "@rix"
@@ -31,11 +31,7 @@ Use this skill when you need to:
 - Create/modify/delete any files
 - Run build/test/deploy/migration commands
 
-If implementation is requested, respond with:
-
-```text
-Out of scope for afx-spec-test-planning (read-only planning mode). Use /afx-dev test to write tests.
-```
+For an authorised run, recommend the installed `/afx-agent-led-acceptance` skill if available. If implementation is requested, hand off to the project’s development workflow.
 
 ---
 
@@ -43,8 +39,8 @@ Out of scope for afx-spec-test-planning (read-only planning mode). Use /afx-dev 
 
 ### Derive Tests from Spec
 
-1. Read `docs/specs/{feature}/spec.md`
-2. For each FR-{n} and NFR-{n}, derive one or more test cases
+1. Read the relevant specification, sprint or supplied criteria.
+2. For each available requirement, derive one or more test cases.
 3. For each acceptance criteria item, derive at least one assertion
 4. Document the mapping:
 
@@ -55,7 +51,7 @@ Out of scope for afx-spec-test-planning (read-only planning mode). Use /afx-dev 
 
 ### Test File Structure
 
-Every test file must include traceability:
+Where the project uses inline traceability, show an example with its existing public references. Omit private paths.
 
 ```typescript
 /**
@@ -75,13 +71,8 @@ After planning, check for:
 
 ### AFX Integration
 
-<!-- @afx:provider-commands -->
-- Use `/afx-check path` to verify execution flow from UI to DB
-- Use `/afx-task verify` to verify test coverage against spec
-<!-- @afx:/provider-commands -->
-- Follow the spec → design → tasks → code traceability chain
+Use requirement and task IDs where available. When core is installed, distinguish structural path tracing from observed runtime outcomes. Keep verification and task updates outside planning.
 
 ## Output
 
-Always end your response with:
-> AFX skill: `afx-spec-test-planning`
+Return the test plan, uncovered criteria and any prerequisites.

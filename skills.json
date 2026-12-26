@@ -18,7 +18,7 @@
         "providers": ["agents", "antigravity", "copilot"]
       },
       "afx-pack-qa": {
-        "description": "QA Engineer role pack — testing, review, and quality assurance",
+        "description": "Agent-led testing and acceptance, QA strategy and test planning",
         "category": "role",
         "providers": ["agents", "antigravity", "copilot"]
       },
