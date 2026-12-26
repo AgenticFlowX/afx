@@ -4,6 +4,8 @@ Example projects showcasing **AgenticFlowX spec-driven development**, built arou
 
 **[Try Agent-Led Acceptance](agent-led-acceptance/README.md)** — Exercise Save and Cancel in a disposable RoomLedger demo, then try the same steps with a broken Save. Requires Node.js and a browser. No account or external service is needed for the demo.
 
+[Coordinate concurrent agents](agent-capacity/README.md) with one local heavy job slot and separate daily and weekly usage checks.
+
 ## What is RoomLedger?
 
 RoomLedger is a room rental condition evidence and approval workflow app. It solves one narrow trust problem: proving room condition at check-in, maintaining a repair and damage history during occupancy, and closing the rental with a side-by-side approval flow.
