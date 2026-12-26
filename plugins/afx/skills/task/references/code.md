@@ -14,6 +14,8 @@
    - Reject any other single-document type rather than guessing.
 
 2. **Load Context**
+   - Confirm the owning checkout and active writers. On worktree creation or resumption, use the optional `afx-git-workflow` registration procedure only for an explicitly configured, trusted tracker. If configured but unavailable, report the gap and continue without editing the workspace. Core works without the Dev pack.
+   - Before expensive checks, inspect host load, free disk and active jobs. Reuse current evidence where allowed. Respect known daily and weekly limits. Unknown usage stays unknown.
    - **Standard SDD:** read the selected task group, its mapped requirements/design anchors, and only the relevant sections of `spec.md` and `design.md`.
    - **Dash:** read frontmatter, Purpose, the selected task group and criteria, file scope, dependencies, and Work Sessions. Do not require or invent `spec.md`/`design.md`.
    - **Sprint:** read its Spec, Design, selected task group and Work Sessions from the same approved document.
@@ -66,9 +68,14 @@ During implementation, if you discover that the requested logic fundamentally co
    - **NEVER** dump blanket `@see` at the top of the file
    - **NEVER** annotate every line — that creates noise
 
-6. **Update the resolved task artifact**:
+6. **Verify before recording work**
+   - Trace the changed path and run required checks. For interaction criteria, operate the authorised target and read back its state. Use the QA pack if available. Report untested targets explicitly.
+   - For independent acceptance, hand an authorised fresh operator the revision, criteria, safe fixture, allowed actions, cleanup and evidence destination. Withhold your verdict. If unavailable, mark independent review pending.
+   - Consolidate findings once. Correct reproducible defects and rerun affected checks plus mandatory gates. Record the remaining risk and next owner.
+
+7. **Update the resolved task artifact**:
    - Mark the task criteria `[x]` only after implementation and its stated checks pass.
-   - **Locate `## Work Sessions`** at the bottom of `tasks.md` or the Dash. Append a `Coded` row with the files you modified:
+   - Append a `Coded` row with the files you modified in the artifact’s existing Work Sessions section:
 
      ```markdown
      | 2026-03-31 | {id} | Coded | auth.service.ts, auth.action.ts | [x] | [] |

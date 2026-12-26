@@ -77,7 +77,8 @@ When writing execution reports or creating journal entries, all timestamps MUST 
 
 Since this is a read-only advisor skill, no files are modified. However, after executing, you MUST:
 
-1. Strictly follow the Analysis Logic to provide context-aware command suggestions.
+1. Lead with the current state and one useful next action. Rank alternatives only when a decision is needed. Skip generic reminders.
+2. For an explicitly configured, trusted worktree tracker, use only the optional `afx-git-workflow` status procedure. Report a missing registration or unavailable helper. Never add, retire or open folders here. Without a tracker, skip this step.
 
 ### Surfacing Notable Findings
 
@@ -162,11 +163,6 @@ You must perform a deep context scan to determine the user's state. Follow this 
 Next (ranked):
 
 1. /afx-command <args> # Context-driven: {why this is best}
-2. /afx-alt1 # Context-driven: {reason}
-3. /afx-alt2 # Context-driven: {reason}
-   ──
-4. /afx:next # Re-orient
-5. /afx:session note "<note>" # Capture context
 ```
 
 Keep the output host-agnostic: emit the ranked prose only. Do not emit host-specific JSON or marker blocks; UI hosts may convert the ranked prose into clickable actions.
@@ -184,11 +180,6 @@ Keep the output host-agnostic: emit the ranked prose only. Do not emit host-spec
 Next (ranked):
 
 1. /afx:check path apps/webapp/claims # Context-driven: Verify uncommitted changes
-2. /afx:task code "continue" # Context-driven: Continue writing code
-3. /afx:dev test claims # Context-driven: Run tests before commit
-   ──
-4. /afx:next # Re-orient
-5. /afx:session note "context" # Capture before switching
 ```
 
 **Scenario 2: Task Done**
@@ -202,11 +193,6 @@ Next (ranked):
 Next (ranked):
 
 1. /afx:task verify 7.4 # Context-driven: Validate against spec
-2. /afx:task complete 7.4 "done" # Context-driven: Mark task complete
-3. /afx:task pick docs/specs/{feature} # Context-driven: Move to next task
-   ──
-4. /afx:next # Re-orient
-5. /afx:session note "<note>" # Capture learnings
 ```
 
 **Scenario 3: Proposed ADRs**
@@ -220,11 +206,6 @@ Next (ranked):
 Next (ranked):
 
 1. Review docs/adr/ADR-0001-database-choice.md # Context-driven: ADR needs review
-2. /afx:research explore "database choice" # Context-driven: Research before deciding
-3. /afx:session note "ADR review" # Context-driven: Capture review notes
-   ──
-4. /afx:next # Re-orient
-5. /afx:help # See all options
 ```
 
 **Scenario 4: Idle**
@@ -238,9 +219,4 @@ Next (ranked):
 Next (ranked):
 
 1. /afx:task pick <feature> # Context-driven: Pick next pending task
-2. /afx:scaffold spec <name> # Context-driven: Start something new
-3. /afx:discover capabilities # Context-driven: Explore project state
-   ──
-4. /afx:next # Check full project state
-5. /afx:session recap all # Refresh memory from past sessions
 ```
