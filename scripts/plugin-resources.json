@@ -1,4 +1,7 @@
 {
+  "dev/afx-git-workflow": [
+    "scripts/tracker.mjs"
+  ],
   "agenticflowx/afx-adr": [
     "assets/adr-template.md"
   ],

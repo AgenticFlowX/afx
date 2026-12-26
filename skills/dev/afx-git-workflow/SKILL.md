@@ -1,6 +1,6 @@
 ---
 name: afx-git-workflow
-description: Prepare focused Conventional Commits, follow repository hooks, reconcile verified tasks, manage worktrees and recover Git history. Use for commit preparation, branch operations and Git status.
+description: Prepare Conventional Commits, respect repository hooks, reconcile verified tasks, manage worktrees and an optional VS Code tracker, and recover Git history. Use for commit preparation, branch operations and Git status.
 license: MIT
 metadata:
   afx-owner: "@rix"
@@ -74,6 +74,17 @@ git worktree add ../hotfix hotfix-branch
 # work in ../hotfix without affecting main worktree
 git worktree remove ../hotfix
 ```
+
+### Optional VS Code tracker
+
+Only use an existing, trusted `.code-workspace` path explicitly configured by the user or private instructions. Without one, skip tracking. Never copy a personal path into the repository. Use Node.js 18+ and resolve `scripts/tracker.mjs` from this installed skill directory.
+
+1. Check `git worktree list --porcelain` in the owning repo. On creation or resumption, confirm the worktree root and tracker are on the same accessible host. Run `node scripts/tracker.mjs add "TRACKER.code-workspace" "WORKTREE"` once. This does not open or refocus VS Code.
+2. For status, use `status` in place of `add`. It makes no writes. Keep the folder listed throughout review and handoff.
+3. Only after confirmed retirement and verification against the owning repository's worktree list, run `retire` with the same paths. A missing mount or an inaccessible WSL path cannot establish retirement. The helper preserves manual and edited entries. Never remove one yourself to force cleanup.
+4. On missing Node, invalid JSONC, ambiguous paths, denied access, concurrent edits or a stale lock, preserve the Git work and report the gap. The lock coordinates cooperating writers. External editors may still race the final replacement. Re-read before retrying. Never delete someone else's lock.
+
+Use host-native paths. Test Windows and WSL separately before enabling cross-host tracking. Do not translate drive letters or assume two mounts refer to the same folder.
 
 ## Recovery (Reflog)
 

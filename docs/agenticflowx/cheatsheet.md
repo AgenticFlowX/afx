@@ -10,6 +10,8 @@ tags: [afx, reference, cheatsheet]
 
 With the optional Dev pack, ask `afx-git-workflow` to prepare a focused commit. It follows the repository's hook and changelog rules, defaults to a Conventional Commits title and leaves partial tasks open.
 
+For worktrees, put the trusted VS Code tracker path in private instructions. `afx-git-workflow` can register a folder, check it without writes and retire only its own entry.
+
 ## The Golden Rule
 
 | Command     | When to use         |
