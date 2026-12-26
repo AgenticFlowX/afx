@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-26
+
 ### Added
+
+- Ask questions about a repository Blueprint, check saved evidence offline and carry reviewed context into a Sprint.
 
 - Add an opt-in `afx-setup` skill to check, install and roll back user-level Codex and Claude Code skills from a reviewed workflow checkout.
 - Add a portable project profile, a read-only instruction comparison and guidance for checking skill discovery in VS Code.
