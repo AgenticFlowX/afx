@@ -70,6 +70,10 @@ Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`
 
 Every PR that changes skill behavior, adds a command, or fixes a bug must include a `CHANGELOG.md` entry under `## [Unreleased]`.
 
+## Plugin inputs
+
+The generator packages each declared `SKILL.md` and only the supporting files reviewed in `scripts/plugin-resources.json`. List new assets, references and helper scripts there using paths relative to the skill. Keep drafts and private files outside skill directories. Run the generator in a separate output directory to inspect changes before replacing any local plugin edits.
+
 ## Release
 
 Releases are cut from `main`. The Claude Code marketplace output (`.claude-plugin/` + `plugins/`) is generated and **committed** — it must be rebuilt whenever `skills/`, `packs/`, or the catalog version change (CI enforces this via `.github/workflows/marketplace.yml`).

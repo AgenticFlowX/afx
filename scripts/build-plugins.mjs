@@ -9,7 +9,7 @@
 //
 // Usage: node scripts/build-plugins.mjs [--out <dir>]   (--out overrides the output root; default repo root)
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, mkdirSync, cpSync, lstatSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,7 +47,7 @@ function parsePack(file) {
   for (const raw of lines) {
     const l = raw.trim();
     if (l.startsWith('- repo:')) {
-      current = l.includes('AgenticFlowX/afx') ? { path: null, items: [] } : null;
+      current = l.split('#')[0].trim() === '- repo: AgenticFlowX/afx' ? { path: null, items: [] } : null;
       if (current) pack.afxIncludes.push(current);
       continue;
     }
@@ -181,6 +181,40 @@ Maintained by [AgenticFlowX](${REPO_URL}). See the [project documentation](${REP
 `;
 }
 
+// Validate every input before clearing previous output. A working checkout can
+// contain drafts or local configuration even when the Git index is clean.
+const resources = JSON.parse(readFileSync(join(ROOT, 'scripts/plugin-resources.json'), 'utf8'));
+function checkDirectory(path) {
+  if (!lstatSync(path).isDirectory()) throw Error('Unexpected skill input: ' + path);
+}
+function inspectSkill(path, skill) {
+  if (!/^skills\/[a-z0-9-]+\/$/.test(path) || !/^afx-[a-z0-9-]+$/.test(skill)) {
+    throw Error('Invalid skill source: ' + path + skill);
+  }
+  checkDirectory(join(ROOT, 'skills'));
+  checkDirectory(join(ROOT, path));
+  const src = join(ROOT, path, skill);
+  const expected = new Set(['SKILL.md', ...(resources[path.slice(7) + skill] ?? [])]);
+  function walk(prefix) {
+    const dir = join(src, prefix);
+    checkDirectory(dir);
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const file = prefix + entry.name;
+      if (entry.isDirectory() && !prefix && ['assets', 'references', 'scripts'].includes(file)) {
+        walk(file + '/');
+      } else if (!entry.isFile() || !expected.delete(file)) {
+        throw Error('Unexpected skill input: ' + path + skill + '/' + file);
+      }
+    }
+  }
+  walk('');
+  if (expected.size) throw Error('Missing skill resources for ' + skill + ': ' + [...expected].join(', '));
+}
+for (const pack of parsedPacks) {
+  if (!/^afx(?:-[a-z0-9-]+)?$/.test(pack.pluginName)) throw Error('Invalid plugin name: ' + pack.pluginName);
+  for (const { path, skill } of pack.declared) inspectSkill(path, skill);
+}
+
 rmSync(PLUGINS_DIR, { recursive: true, force: true });
 mkdirSync(PLUGINS_DIR, { recursive: true });
 
@@ -204,7 +238,12 @@ for (const pack of parsedPacks) {
     const src = join(ROOT, path, skill);
     if (!existsSync(join(src, 'SKILL.md'))) { missing.push(`${path}${skill}`); continue; }
     const destination = join(skillsDir, exposedName(skill));
-    cpSync(src, destination, { recursive: true });
+    mkdirSync(destination, { recursive: true });
+    for (const file of ['SKILL.md', ...(resources[path.slice(7) + skill] ?? [])]) {
+      const target = join(destination, file);
+      mkdirSync(dirname(target), { recursive: true });
+      cpSync(join(src, file), target);
+    }
     rewriteTree(destination, rewriteStats);
     for (const tag of skillTags(join(destination, 'SKILL.md'))) keywords.add(tag);
     copied++;

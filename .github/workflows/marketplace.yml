@@ -12,12 +12,13 @@ on:
       - "packs/**"
       - "skills.json"
       - "scripts/build-plugins.mjs"
+      - "scripts/plugin-resources.json"
+      - "examples/agent-capacity/**"
+      - "tests/afx-*.test.mjs"
       - "plugins/**"
       - ".claude-plugin/**"
       - "LICENSE"
       - "assets/agenticflow_icon.png"
-      - "tests/afx-marketplace.test.mjs"
-      - "tests/afx-agent-led-acceptance.test.mjs"
       - "examples/agent-led-acceptance/**"
       - ".github/workflows/marketplace.yml"
   pull_request:
@@ -26,12 +27,13 @@ on:
       - "packs/**"
       - "skills.json"
       - "scripts/build-plugins.mjs"
+      - "scripts/plugin-resources.json"
+      - "examples/agent-capacity/**"
+      - "tests/afx-*.test.mjs"
       - "plugins/**"
       - ".claude-plugin/**"
       - "LICENSE"
       - "assets/agenticflow_icon.png"
-      - "tests/afx-marketplace.test.mjs"
-      - "tests/afx-agent-led-acceptance.test.mjs"
       - "examples/agent-led-acceptance/**"
       - ".github/workflows/marketplace.yml"
 
@@ -44,7 +46,7 @@ jobs:
         with:
           node-version: 22
       - name: Test marketplace packaging and acceptance fixture
-        run: node --test --test-concurrency=1 tests/afx-marketplace.test.mjs tests/afx-agent-led-acceptance.test.mjs
+        run: node --test --test-concurrency=1 tests/afx-*.test.mjs
       - name: Rebuild marketplace output
         run: node scripts/build-plugins.mjs
       - name: Assert committed output is fresh

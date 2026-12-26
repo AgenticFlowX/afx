@@ -1,0 +1,115 @@
+{
+  "agenticflowx/afx-adr": [
+    "assets/adr-template.md"
+  ],
+  "agenticflowx/afx-check": [
+    "references/all.md",
+    "references/coverage.md",
+    "references/deps.md",
+    "references/links.md",
+    "references/path.md",
+    "references/schema.md",
+    "references/trace.md"
+  ],
+  "agenticflowx/afx-dash": [
+    "assets/dash-template.md",
+    "references/code.md",
+    "references/escalation.md",
+    "references/graduate.md",
+    "references/new.md",
+    "references/refine.md",
+    "references/verify.md"
+  ],
+  "agenticflowx/afx-design": [
+    "assets/design-template.md"
+  ],
+  "agenticflowx/afx-dev": [
+    "references/debug.md",
+    "references/optimize.md",
+    "references/refactor.md",
+    "references/review.md",
+    "references/test.md"
+  ],
+  "agenticflowx/afx-discover": [
+    "references/capabilities.md",
+    "references/discovery-scope.md",
+    "references/infra.md",
+    "references/scripts.md",
+    "references/tools.md"
+  ],
+  "agenticflowx/afx-help": [
+    "references/blueprint-context.md",
+    "references/commands.json",
+    "references/proactive-capture.md",
+    "references/query-helper.md",
+    "references/timestamp-rule.md",
+    "scripts/afx-doc-query.mjs",
+    "scripts/afx-validate.mjs"
+  ],
+  "agenticflowx/afx-research": [
+    "assets/research-template.md"
+  ],
+  "agenticflowx/afx-scaffold": [
+    "assets/afx-config-template.yaml"
+  ],
+  "agenticflowx/afx-session": [
+    "assets/journal-template.md",
+    "references/capture.md",
+    "references/examples.md",
+    "references/formats.md",
+    "references/log.md",
+    "references/next-actions.md",
+    "references/note.md",
+    "references/proactive-capture.md",
+    "references/promote.md",
+    "references/recap.md"
+  ],
+  "agenticflowx/afx-spec": [
+    "assets/spec-template.md",
+    "references/approve.md",
+    "references/create.md",
+    "references/discuss.md",
+    "references/errors.md",
+    "references/lifecycle.md",
+    "references/review.md",
+    "references/template-format.md",
+    "references/validate.md"
+  ],
+  "agenticflowx/afx-sprint": [
+    "assets/sprint-template.md",
+    "references/code.md",
+    "references/design.md",
+    "references/execution-contract.md",
+    "references/graduate.md",
+    "references/new.md",
+    "references/refine.md",
+    "references/spec.md",
+    "references/sprint-format.md",
+    "references/task.md",
+    "references/verify.md"
+  ],
+  "agenticflowx/afx-task": [
+    "assets/tasks-template.md",
+    "references/agent-instructions.md",
+    "references/blueprint-policy.md",
+    "references/brief.md",
+    "references/code.md",
+    "references/complete.md",
+    "references/conventions.md",
+    "references/errors.md",
+    "references/execution-contract.md",
+    "references/frontmatter.md",
+    "references/journal-capture.md",
+    "references/lifecycle.md",
+    "references/pick.md",
+    "references/plan.md",
+    "references/refine.md",
+    "references/review.md",
+    "references/signoff.md",
+    "references/status.md",
+    "references/sync.md",
+    "references/task-format.md",
+    "references/validate.md",
+    "references/verify.md"
+  ]
+}
