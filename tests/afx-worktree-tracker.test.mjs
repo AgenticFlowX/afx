@@ -34,6 +34,21 @@ test('serializes two writers, preserves manual entries and round-trips JSONC', a
   assert.equal(read(), original);
 });
 
+test('waits for an existing owner before retrying the workspace lock', t => {
+  const {file, targets:[a]} = fixture(t);
+  const guard = file + '.afx-lock';
+  writeFileSync(guard, 'owner');
+  const wait = Atomics.wait;
+  const pause = t.mock.method(Atomics, 'wait', (view, index, expected, timeout) => {
+    assert.equal(timeout, 50);
+    assert.equal(wait(view, index, expected, timeout), 'timed-out');
+    assert.equal(readFileSync(guard, 'utf8'), 'owner');
+    rmSync(guard);
+  });
+  assert.equal(update('add', file, a), 'added');
+  assert.equal(pause.mock.callCount(), 1);
+});
+
 test('disabled, malformed, read-only and conflicting trackers preserve existing bytes', t => {
   const {file, targets:[a], read} = fixture(t);
   assert.equal(update('add', undefined, a), 'disabled');

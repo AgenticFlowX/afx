@@ -52,7 +52,7 @@ function lock(file) {
     try { closeSync(openSync(file, 'wx', 0o600)); return; }
     catch (err) {
       if (err.code !== 'EEXIST') throw err;
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 50);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
     }
   }
   throw Error('Tracker busy. Check its owner before retrying.');

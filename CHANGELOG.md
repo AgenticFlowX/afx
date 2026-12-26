@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `afx-agent-led-acceptance` to the optional QA pack with a disposable RoomLedger example, evidence review and cleanup guidance. Keep QA strategy and test planning read-only.
 - Add `afx-ui-acceptance` to the QA pack for hands-on browser and desktop checks, with separate verdicts for each target and acceptance criterion.
 
+### Fixed
+
+- Wait between retries when two agents register worktrees at the same time.
+
 ## [2.7.4] - 2026-10-20
 
 ### Added
