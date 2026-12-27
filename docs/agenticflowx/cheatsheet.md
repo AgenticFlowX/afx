@@ -51,7 +51,7 @@ These six commands cover 90% of the workflow:
 | `/afx-report`   | Traceability metrics               |
 | `/afx-discover` | Project intelligence               |
 | `/afx-dev`      | Debug, refactor, review, test      |
-| `/afx-release`  | Release management                 |
+| `/afx-release`  | Preview a release and verify the repository publisher's results |
 | `/afx-hello`    | Installation verification          |
 | `/afx-help`     | Command reference                  |
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Make `afx-release` follow the repository's automated publisher and verify delivery without creating a competing tag or release.
+
 ## [2.9.1] - 2026-12-27
 
 ### Fixed
