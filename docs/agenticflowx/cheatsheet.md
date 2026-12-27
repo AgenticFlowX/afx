@@ -10,6 +10,8 @@ tags: [afx, reference, cheatsheet]
 
 For a live walkthrough, add the optional QA pack. Try `/afx-agent-led-demo init` then `/afx-agent-led-demo run <feature>`. Preview from `/afx-sprint demo <feature>`, `/afx-spec demo <feature>` or `/afx-dash demo <feature>`. See the [example](../../examples/agent-led-acceptance/README.md#watch-a-live-demo) for Claude and Codex invocation.
 
+Use the [planning handoff](../../skills/agenticflowx/afx-help/references/product-quality.md) to decide when a walkthrough is useful. For a UI test, the [product quality prompt and report](../../skills/qa/afx-ui-acceptance/assets/product-quality.md) cover the visible result, usability and missing evidence.
+
 For user-level skills, follow the [one-time setup](../../examples/engineering-profiles/setup.md). Then use `$afx-setup check` in Codex or `/afx-setup check` in Claude Code to preview updates.
 
 With the optional Dev pack, ask `afx-git-workflow` to prepare a focused commit. It follows the repository's hook and changelog rules, defaults to a Conventional Commits title and leaves partial tasks open.

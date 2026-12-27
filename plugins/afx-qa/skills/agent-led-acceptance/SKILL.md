@@ -11,6 +11,8 @@ metadata:
 
 Start with the requested outcome and the project's acceptance instructions. Use the smallest check that can demonstrate each criterion on each target.
 
+If the viewer asks to watch a feature, prefer a maintained walkthrough or the optional `/afx-qa:agent-led-demo` skill. If they want verification, use this procedure. For both, keep the evidence and verdict distinct. Avoid a repeat invitation after a decline.
+
 ## Decide what was requested
 
 - **Status or evidence review** — Read the report and relevant identifiers only. Match the criterion, target, revision or snapshot, configuration and fixture. Flag mismatches, unknown identity and missing proof. Do not launch an app, test, build, model or agent, make changes or write a new report. Return the last observation and what remains unverified.

@@ -40,3 +40,32 @@ test('the layout probe is distributed unmodified and rejects malformed limits be
     assert.throws(() => inspectLayout({ minPadding: limit }), TypeError);
   }
 });
+
+test('core handoffs resolve the same guide in direct skills and the Claude plugin', () => {
+  const guide = 'references/product-quality.md';
+  const canonical = read('skills/agenticflowx/afx-help/' + guide);
+  const packaged = read('plugins/afx/skills/help/' + guide);
+  for (const id of ['sprint', 'spec', 'design', 'dash', 'next', 'dev', 'task', 'check', 'session']) {
+    const direct = read('skills/agenticflowx/afx-' + id + '/SKILL.md');
+    const plugin = read('plugins/afx/skills/' + id + '/SKILL.md');
+    assert.ok(direct.includes('../afx-help/' + guide), id);
+    assert.ok(plugin.includes('../help/' + guide), id);
+  }
+  for (const command of ['agent-led-demo', 'agent-led-acceptance', 'ui-acceptance']) {
+    assert.ok(canonical.includes('/afx-' + command));
+    assert.ok(packaged.includes('/afx-qa:' + command));
+  }
+  assert.doesNotMatch(packaged, /\/afx-(agent-led|ui-acceptance)/);
+  assert.match(canonical, /Status reads existing evidence only/);
+  assert.match(canonical, /With core alone/);
+});
+
+test('the product quality prompt and evidence format travel with the optional UI skill', () => {
+  const path = 'assets/product-quality.md';
+  const source = read('skills/qa/afx-ui-acceptance/' + path);
+  assert.equal(read('plugins/afx-qa/skills/ui-acceptance/' + path), source);
+  assert.ok(read('skills/qa/afx-ui-acceptance/SKILL.md').includes(path));
+  for (const row of ['Function', 'Visual quality', 'Usability', 'Accessibility']) {
+    assert.ok(source.includes('| ' + row + ' |'));
+  }
+});

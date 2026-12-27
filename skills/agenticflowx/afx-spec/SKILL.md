@@ -22,6 +22,10 @@ Route on the `afx-argument-hint` subcommands: `create | refine | discuss | valid
 
 **SDD vocabulary, the display rule, execution contract, and config resolution** live in [references/lifecycle.md](references/lifecycle.md). `Refine` improves the living artifact; `validate` checks structure; `review` applies LLM quality judgment; `approve` advances a lifecycle gate. `Verify` belongs to `/afx-task verify` and `/afx-check`, not here.
 
+## Plan a visible outcome
+
+When creating or refining a user-facing change, proactively use the planning handoff in `../afx-help/references/product-quality.md`. Capture the user goal, what to show, and what to inspect in the existing criteria or task notes. Link an existing guide where useful. Skip unrelated work. Preserve approval gates. Do not create demo files or launch a session just because the plan mentions a UI.
+
 ## Optional demo handoff
 
 For `/afx-spec demo <feature> [preview|create|run|resume|refresh]`, resolve the specification, design, linked tasks and evidence using the normal context rules. Preserve separate artifact and code roots. Only a leading `demo` selects this route. Use a clear active feature if omitted and ask when ambiguous. Check source links after graduation.

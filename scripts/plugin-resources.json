@@ -1,5 +1,6 @@
 {
   "qa/afx-ui-acceptance": [
+    "assets/product-quality.md",
     "scripts/inspect-layout.mjs"
   ],
   "qa/afx-agent-led-demo": [
@@ -54,6 +55,7 @@
   "agenticflowx/afx-help": [
     "references/blueprint-context.md",
     "references/commands.json",
+    "references/product-quality.md",
     "references/proactive-capture.md",
     "references/query-helper.md",
     "references/timestamp-rule.md",

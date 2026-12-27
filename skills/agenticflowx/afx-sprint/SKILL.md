@@ -56,6 +56,10 @@ For targeted section/task reads, follow `../afx-help/references/query-helper.md`
 
 Full gate table, `approval` frontmatter block, usage surface, SDD vocabulary, and documentation principles are in `references/sprint-format.md`.
 
+## Plan a visible outcome
+
+When creating or refining a user-facing change, proactively use the planning handoff in `../afx-help/references/product-quality.md`. Capture the user goal, what to show, and what to inspect in the existing criteria or task notes. Link an existing guide where useful. Skip unrelated work. Preserve approval gates. Do not create demo files or launch a session just because the plan mentions a UI.
+
 ## Optional demo handoff
 
 For `/afx-sprint demo <feature> [preview|create|run|resume|refresh]`, resolve the sprint goal, criteria, design and verified tasks using the normal context rules. Preserve separate artifact and code roots. Only a leading `demo` selects this route. Use a clear active feature if omitted and ask when ambiguous. Check source links after graduation.

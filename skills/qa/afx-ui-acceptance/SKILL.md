@@ -9,6 +9,8 @@ metadata:
 
 # Interactive UI acceptance
 
+For a reusable prompt and a short evidence format, use [the product quality template](assets/product-quality.md). Fill known details from the project. An authorised UI test includes this review automatically. For a guided tour, use the optional `/afx-agent-led-demo` skill if available.
+
 ## Scope the run
 
 Read the project's acceptance instructions and relevant cases. Use its fixtures and reporting format when available. For a status request, summarize the existing evidence, its build and any gaps without starting a new run.

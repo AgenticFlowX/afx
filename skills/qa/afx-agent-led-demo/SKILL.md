@@ -12,6 +12,8 @@ metadata:
 
 Let the viewer watch a real journey and change course by typing. Follow the owning project's instructions. This skill supplies a procedure and templates. It grants no access and installs no driver.
 
+For “does this work?” or a quality review, distinguish a test from a tour. Use existing acceptance evidence or the authorised QA workflow. During a tour, surface visible problems immediately without expanding into an unrequested test campaign.
+
 ## Choose the requested action
 
 - No arguments or **list** — identify the active product, available stories, evidence and gaps. Read only. For a first project, offer the prompt in [assets/start.md](assets/start.md).
