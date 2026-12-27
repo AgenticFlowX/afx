@@ -27,7 +27,7 @@ test('the direct skill installs alone and the QA plugin includes its UI companio
   assert.equal(name(join(plugin, 'skills/ui-acceptance')), 'ui-acceptance');
   assert.match(read(join(plugin, 'README.md')), /\/afx-qa:agent-led-acceptance\b/);
   assert.deepEqual(readdirSync(join(plugin, 'skills')).sort(),
-    [command, 'qa-methodology', 'spec-test-planning', 'ui-acceptance']);
+    [command, 'agent-led-demo', 'qa-methodology', 'spec-test-planning', 'ui-acceptance']);
   const manifest = JSON.parse(read(join(plugin, '.claude-plugin/plugin.json')));
   const catalog = JSON.parse(read(join(root, 'skills.json')));
   assert.equal(manifest.name, 'afx-qa');
@@ -87,4 +87,25 @@ for (const broken of [false, true]) {
       if (process.platform !== 'win32') assert.equal(code, 0);
       await assert.rejects(fetch(url), /fetch failed/);
     });
+}
+
+for (const variant of ['A', 'B', 'C']) {
+  test('review ' + variant + ' exposes a matched mobile journey', { timeout: 10000 }, async t => {
+    const { url } = await start(t, ['--review', variant]);
+    const initial = await (await fetch(url)).text();
+    assert.match(initial, /Save room note/);
+    assert.match(initial, /<nav[^>]*>.*href="#note"/);
+    assert.equal(initial.includes('href="#note"><svg'), variant !== 'C');
+    assert.equal(initial.includes('id="save"><svg'), variant !== 'B');
+    assert.equal(initial.includes('#save { padding: 0'), variant !== 'A');
+    assert.equal(initial.includes('>Continue<'), variant === 'B');
+    const response = await fetch(new URL('save', url), {
+      method: 'POST', headers: { origin: new URL(url).origin },
+      body: new URLSearchParams({ note: 'Room facing the park' })
+    });
+    const receipt = await response.text();
+    assert.match(receipt, /Saved/);
+    assert.equal(receipt.includes('class="message"'), variant === 'B');
+    assert.equal((await (await fetch(url)).text()).includes('Room facing the park'), variant !== 'B');
+  });
 }

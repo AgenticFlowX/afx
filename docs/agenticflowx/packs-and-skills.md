@@ -17,7 +17,7 @@ A pack is a YAML manifest listing which skills to install and where to source th
 ```yaml
 # Example: afx-pack-qa.yaml (abbreviated)
 name: afx-pack-qa
-description: Agent-led testing and acceptance, QA strategy and test planning
+description: Live product demos, agent-led acceptance, QA strategy and test planning
 category: role
 
 includes:
@@ -25,6 +25,7 @@ includes:
     path: skills/qa/
     items:
       - afx-agent-led-acceptance
+      - afx-agent-led-demo
       - afx-qa-methodology
       - afx-spec-test-planning
       - afx-ui-acceptance
@@ -49,7 +50,7 @@ includes:
 | `afx-pack-agenticflowx`  | workflow | **Core AFX pack.** All 15 AFX slash commands (`/afx-next`, `/afx-task`, `/afx-design`, `/afx-dev`, etc.) |
 | `afx-pack-dev`           | role     | Developer toolkit — clean code, TDD, Git workflows, architecture patterns, debugging                     |
 | `afx-pack-architect`     | role     | System design, pattern selection, ADRs, and quality attributes                                           |
-| `afx-pack-qa`            | role     | Agent-led acceptance, interactive UI checks, QA strategy and test planning |
+| `afx-pack-qa`            | role     | Live demos, agent-led acceptance, interactive UI checks, QA strategy and test planning |
 | `afx-pack-security`      | role     | OWASP top-10 checklist, security audits, Claude security-guidance plugin                                 |
 | `afx-pack-product-owner` | role     | Product Owner workflow skills                                                                            |
 
@@ -260,11 +261,11 @@ AFX installs at project level — each project can have its own skill set.
 
 ## The Broader Skills Ecosystem
 
-The [QA walkthrough](../../examples/agent-led-acceptance/README.md) explains direct installation. The generated Claude QA plugin includes only the four AFX skills. External tools and browser control depend on your host.
+The [QA walkthrough](../../examples/agent-led-acceptance/README.md) explains direct installation. The generated Claude QA plugin includes only the five AFX skills. External tools and browser control depend on your host.
 
 The QA pack manifest references four sources for the CLI installer.
 
-- **AFX-built skills** (`AgenticFlowX/afx`) — agent-led acceptance, UI checks, strategy and planning
+- **AFX-built skills** (`AgenticFlowX/afx`) — live demos, agent-led acceptance, UI checks, strategy and planning
 - **Anthropic official skills** (`anthropics/skills`) — `webapp-testing` via Playwright
 - **Claude Code plugins** (`anthropics/claude-code`) — `code-review`, `pr-review-toolkit`
 - **OpenAI Codex skills** (`openai/skills`) — `playwright`

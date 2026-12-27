@@ -93,7 +93,7 @@ The default install scope is **user**, so the plugin is available across project
 | :---------------------- | :----- | :------------------------------------------------------- |
 | `afx@afx`               | 18     | **Core** — spec, design, task, sprint, session, and more |
 | `afx-dev@afx`           | 5      | Clean code, TDD, git workflows, debugging, patterns      |
-| `afx-qa@afx`            | 4      | Agent-led acceptance, UI checks, QA strategy and plans   |
+| `afx-qa@afx`            | 5      | [Live demos](examples/agent-led-acceptance/agent-led-demos/room-note.md), acceptance, UI checks and QA planning |
 | `afx-security@afx`      | 2      | OWASP Top 10 review, security audit                      |
 | `afx-architect@afx`     | 2      | Deep research, architecture patterns                     |
 | `afx-product-owner@afx` | 1      | Product discovery, prioritization, PRDs                  |

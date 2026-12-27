@@ -1,4 +1,12 @@
 {
+  "qa/afx-ui-acceptance": [
+    "assets/product-quality.md",
+    "scripts/inspect-layout.mjs"
+  ],
+  "qa/afx-agent-led-demo": [
+    "assets/scenario.md",
+    "assets/start.md"
+  ],
   "setup/afx-setup": [
     "scripts/setup.mjs",
     "scripts/snapshot.mjs"
@@ -47,6 +55,7 @@
   "agenticflowx/afx-help": [
     "references/blueprint-context.md",
     "references/commands.json",
+    "references/product-quality.md",
     "references/proactive-capture.md",
     "references/query-helper.md",
     "references/timestamp-rule.md",

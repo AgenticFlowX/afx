@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Run RoomLedger browser checks in CI to catch regressions in layout, focus, recovery and saved data. The same checks can run locally with Playwright.
+- Suggest a walkthrough or a focused quality check from current delivery evidence. Reuse the planning handoff and UI review template.
+- Prepare and steer a live product walkthrough with `afx-agent-led-demo` in the optional QA pack. Sprint, Spec and Dash can preview and hand off a linked story.
+- Review visible layout, labels, usability and recovery alongside functional results. Keep unresolved findings visible across retests.
+
 ## [2.8.0] - 2026-12-26
 
 ### Added

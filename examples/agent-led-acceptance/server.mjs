@@ -3,9 +3,12 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 
 const args = process.argv.slice(2);
-const broken = args[0] === '--broken';
-if (args.length && (!broken || args.length > 1)) {
-  throw new Error('Usage: node server.mjs [--broken]');
+const review = args[0] === '--review' && ['A', 'B', 'C'].includes(args[1]) && args.length === 2;
+const faults = review && args[1] === 'B';
+const layoutOnly = review && args[1] === 'C';
+const broken = args[0] === '--broken' || faults;
+if (!review && args.length && (!broken || args.length > 1)) {
+  throw new Error('Usage: node server.mjs [--broken | --review A|B|C]');
 }
 
 const base = '/' + randomUUID().replaceAll('-', '') + '/';
@@ -25,6 +28,23 @@ function page(content) {
   textarea { display: block; width: 100%; padding: .7rem; margin: .4rem 0 1rem; box-sizing: border-box; font: inherit; }
   button, a { display: inline-block; padding: .55rem 1rem; border: 0; border-radius: .4rem; font: inherit; cursor: pointer; color: white; background: #125950; }
   button + button { margin-left: .5rem; color: #142e36; background: #e5eeeb; }
+  ${review ? `
+  button { min-height: 48px; padding: 12px; vertical-align: top; }
+  #save { width: 116px; }
+  main > a { box-sizing: border-box; min-height: 44px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; background: none; color: #125950; text-decoration: underline; }
+  nav svg, #save svg { width: 14px; height: 14px; margin-right: 4px; }
+  textarea { margin-top: 12px; }
+  textarea:focus { outline: 3px solid #21625a; outline-offset: 2px; }
+  @media (max-width: 399px) {
+    main { padding: 1.25rem; }
+    ${faults || layoutOnly ? '#save { padding: 0 12px; height: 48px; line-height: 24px; }' : ''}
+    ${faults ? `
+    textarea { margin-top: 0; }
+    textarea:focus { outline-offset: 6px; }
+    .message { position: fixed; inset: 0 0 auto; height: 65vh; background: white; padding: 2rem; }
+    ` : ''}
+  }` : ''}
 </style>
 <main>
   <small>RoomLedger · Disposable demo</small>
@@ -36,11 +56,16 @@ function page(content) {
 
 function editor() {
   const escaped = note.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  return page(`<form action="save" method="post" autocomplete="off">
+  const icon = review && !faults
+    ? '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>' : '';
+  const menuIcon = layoutOnly ? '' :
+    '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2h12v12H2zM5 6h6M5 10h4" fill="none" stroke="currentColor"/></svg>';
+  const menu = review ? `<nav aria-label="Room"><a href="#note">${menuIcon}Edit note</a></nav>` : '';
+  return page(`${menu}<form action="save" method="post" autocomplete="off">
     <label for="note">Room note</label>
     <textarea id="note" name="note" rows="4" maxlength="240" required>${escaped}</textarea>
-    <button type="submit">Save</button>
-    <button type="submit" formaction="cancel" formnovalidate>Cancel</button>
+    <button type="submit" id="save">${icon}${review ? 'Save room note' : 'Save'}</button>
+    <button type="submit" formaction="cancel" formnovalidate>${faults ? 'Continue' : 'Cancel'}</button>
   </form>`);
 }
 
@@ -62,7 +87,7 @@ const server = createServer(async (req, res) => {
     if (!route) return reply(200, editor());
     if (route === 'saved' || route === 'cancelled') {
       const message = route === 'saved' ? 'Saved' : 'Cancelled';
-      return reply(200, page(`<p role="status">${message}</p><a href="./">Reopen note</a>`));
+      return reply(200, page(`<p role="status"${faults ? ' class="message"' : ''}>${message}</p><a href="./">Reopen note</a>`));
     }
     return reply(404);
   }

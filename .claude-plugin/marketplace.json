@@ -98,7 +98,7 @@
     {
       "name": "afx-qa",
       "source": "./plugins/afx-qa",
-      "description": "Agent-led testing and acceptance, QA strategy and test planning",
+      "description": "Live product demos, agent-led acceptance, QA strategy and test planning",
       "author": {
         "name": "AgenticFlowX"
       },
@@ -112,10 +112,10 @@
         "evidence",
         "testing",
         "recovery",
-        "test-strategy",
-        "bug-triage",
-        "coverage",
-        "test-planning"
+        "demo",
+        "walkthrough",
+        "browser",
+        "test-strategy"
       ]
     },
     {
