@@ -10,6 +10,6 @@ From the example directory run `node server.mjs`. Use only the exact loopback UR
 | Reopen | “Let’s check the room again.” | Choose Reopen note. | The edited value remains. | Pause for a question. |
 | Cancel | “I’ll discard a second edit.” | Enter another value, choose Cancel and reopen. | The saved value remains unchanged. | Try a narrow viewport and inspect the controls. |
 
-For a requested failure demonstration, start a separate instance with `node server.mjs --broken` and repeat Save and Reopen. The receipt claims success while the original value remains. Keep the instances separate.
+For a requested failure demonstration, first restore the note, verify it and stop the working instance. Start a separate instance with `node server.mjs --broken` and repeat Save and Reopen. The receipt claims success while the original value remains. Keep the instances separate.
 
 Restore the original value on the working instance and reopen to verify. Close owned tabs, stop each owned server and verify its URL no longer responds. Never use a real booking.

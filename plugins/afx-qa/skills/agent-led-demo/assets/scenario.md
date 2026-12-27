@@ -10,6 +10,8 @@
 
 ## Walkthrough
 
+<Choose guided WATCH pauses or continuous playback. Allow questions and an early stop.>
+
 | Source | Say | Do visibly | Expected result | Pause or branch |
 | --- | --- | --- | --- | --- |
 | <ID> | <one sentence> | <named control> | <what the viewer sees> | <likely question> |

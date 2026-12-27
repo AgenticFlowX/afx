@@ -10,6 +10,8 @@ test('the standalone demo and Claude package both carry the scenario and setup p
   for (const dir of [direct, plugin]) {
     const skill = read(dir + '/SKILL.md');
     assert.match(skill, /agent-led-demos\//);
+    assert.match(skill, /external artifact policy takes precedence/);
+    assert.match(skill, /WATCH/);
     for (const name of ['scenario', 'start']) {
       const asset = 'assets/' + name + '.md';
       assert.ok(skill.includes(asset));
