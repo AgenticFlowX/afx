@@ -11,6 +11,10 @@ metadata:
 
 A structured quality assurance workflow that integrates with AFX spec-driven development.
 
+## UI coverage
+
+Plan separate checks for behaviour, rendered design, usability and accessibility. Map required graphics, labels and order to the reference. Include a narrow layout with long content, focus, overlay, feedback and recovery. Specify which states need visual inspection, what can be measured and how to handle existing defects. A captured image needs a reviewer. Keep the plan read-only.
+
 ## Activation
 
 Use this skill when you need to:

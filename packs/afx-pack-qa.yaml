@@ -4,7 +4,7 @@
 # @see docs/specs/afx-packs/design.md#11-pack-manifests
 
 name: afx-pack-qa
-description: Agent-led testing and acceptance, QA strategy and test planning
+description: Live product demos, agent-led acceptance, QA strategy and test planning
 category: role
 
 includes:
@@ -13,6 +13,7 @@ includes:
     path: skills/qa/
     items:
       - afx-agent-led-acceptance # Run criteria and report observed outcomes
+      - afx-agent-led-demo
       - afx-qa-methodology # Read-only strategy and triage
       - afx-spec-test-planning # Test plans linked to spec tasks
       - afx-ui-acceptance # Interactive checks against acceptance criteria

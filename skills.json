@@ -18,7 +18,7 @@
         "providers": ["agents", "antigravity", "copilot"]
       },
       "afx-pack-qa": {
-        "description": "Agent-led testing and acceptance, QA strategy and test planning",
+        "description": "Live product demos, agent-led acceptance, QA strategy and test planning",
         "category": "role",
         "providers": ["agents", "antigravity", "copilot"]
       },

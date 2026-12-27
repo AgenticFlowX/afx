@@ -5,7 +5,7 @@ license: MIT
 metadata:
   afx-owner: "@rix"
   afx-tags: "workflow,sprint,fast,prototype,single-doc,spec,design,task"
-  afx-argument-hint: "new | refine | spec | design | task | code | verify | graduate"
+  afx-argument-hint: "new | refine | spec | design | task | code | verify | graduate | demo"
 ---
 
 # /afx-sprint
@@ -55,6 +55,14 @@ For targeted section/task reads, follow `../afx-help/references/query-helper.md`
 - **Stable anchors:** `[FR-X]`, `[NFR-X]`, `[DES-X]`, and task numbers `[X.Y]` are IDs used by code `@see` links — never renumber casually.
 
 Full gate table, `approval` frontmatter block, usage surface, SDD vocabulary, and documentation principles are in `references/sprint-format.md`.
+
+## Optional demo handoff
+
+For `/afx-sprint demo <feature> [preview|create|run|resume|refresh]`, resolve the sprint goal, criteria, design and verified tasks using the normal context rules. Preserve separate artifact and code roots. Only a leading `demo` selects this route. Use a clear active feature if omitted and ask when ambiguous. Check source links after graduation.
+
+Default to a read-only preview of the audience, source IDs, visible action, expected result, alternate path and cleanup. During requested authoring, link the scenario before Work Sessions where applicable. Keep existing approvals and ownership rules. Do not modify documents or launch anything during preview.
+
+For an explicit action, hand the selected source and intent to the optional `/afx-agent-led-demo <action> <feature>` skill. It owns the scenario and playback. If delegation is unavailable, give that invocation. If the skill is absent, explain how to add the QA pack and stop. Do not install tools, execute tests or change approval state from this planning surface.
 
 ## Subcommand Routing
 

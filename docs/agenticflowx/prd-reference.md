@@ -4,11 +4,15 @@ type: FRAMEWORK
 owner: "@rix"
 version: "1.0"
 created_at: "2026-03-31T00:00:00.000Z"
-updated_at: "2026-12-26T22:03:26.000Z"
+updated_at: "2026-12-27T00:44:58.000Z"
 tags: ["framework", "prd", "reference", "templates"]
 ---
 
 # AFX PRD Technical Reference
+
+## Optional product walkthrough
+
+Sprint, Spec and Dash accept `demo <feature> [preview|create|run|resume|refresh]`. Preview reads the current source. Other actions hand the source to the optional QA skill. Use `/afx-agent-led-demo list` to inspect existing stories or `/afx-agent-led-demo init` to start a project. The [scenario template](../../skills/qa/afx-agent-led-demo/assets/scenario.md) belongs in `agent-led-demos/` beside the project's E2E suite. A scenario does not change document schema or approvals.
 
 > The definitive guide to AgenticFlowX's spec-driven file system.
 > Covers file anatomy, frontmatter schemas, Node ID syntax, traceability flow, and standards lineage.

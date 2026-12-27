@@ -8,6 +8,8 @@ tags: [afx, reference, cheatsheet]
 
 > One-page reference for the AgenticFlowX workflow.
 
+For a live walkthrough, add the optional QA pack. Try `/afx-agent-led-demo init` then `/afx-agent-led-demo run <feature>`. Preview from `/afx-sprint demo <feature>`, `/afx-spec demo <feature>` or `/afx-dash demo <feature>`. See the [example](../../examples/agent-led-acceptance/README.md#watch-a-live-demo) for Claude and Codex invocation.
+
 For user-level skills, follow the [one-time setup](../../examples/engineering-profiles/setup.md). Then use `$afx-setup check` in Codex or `/afx-setup check` in Claude Code to preview updates.
 
 With the optional Dev pack, ask `afx-git-workflow` to prepare a focused commit. It follows the repository's hook and changelog rules, defaults to a Conventional Commits title and leaves partial tasks open.

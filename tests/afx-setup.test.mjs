@@ -41,6 +41,7 @@ test('fresh install, repeated apply and rollback through the installed skill', t
   const names = readdirSync(codex)
   assert.deepEqual(names, readdirSync(claude))
   assert(names.includes('afx-agent-led-acceptance'))
+  assert(names.includes('afx-agent-led-demo'))
   for (const name of names) assert.equal(readlinkSync(join(codex, name)), readlinkSync(join(claude, name)))
   assert.equal(read(join(claude, 'afx-setup/SKILL.md')), read(join(root, 'skills/setup/afx-setup/SKILL.md')))
   assert.doesNotMatch(read(join(codex, 'afx-tdd/SKILL.md')), /@afx:provider-commands/)

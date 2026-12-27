@@ -68,3 +68,30 @@ Cleanup, proof of cleanup and private evidence location =
 | Cancel | Preserve the previous persisted note | “Desk by the window” remained | Pass |
 
 Reproduce by editing the note, clicking Save and selecting Reopen note. The operator closed its tab and verified the demo stopped. The next owner should investigate persistence, then repeat both cases. No human sign-off recorded.
+
+## Watch a live demo
+
+Use [the room note scenario](agent-led-demos/room-note.md) for a guided tour. In Claude Code with the QA plugin, try `/afx-qa:agent-led-demo run room-note`. In Codex install the complete `skills/qa/afx-agent-led-demo` directory and use `$afx-agent-led-demo run room-note`. In AFX Code chat with the direct skill loaded, select `/afx-agent-led-demo` and request `run room-note`. Check the selected host has an authorised visible browser driver and image input. Explore is read-only.
+
+Ask “Why did that happen?”, “Try it on a phone” or “Show Cancel instead”. A host that handles instructions between turns pauses at a checkpoint. A demonstration does not sign off acceptance.
+
+For your project, use the [starter prompt](../../skills/qa/afx-agent-led-demo/assets/start.md) and [scenario template](../../skills/qa/afx-agent-led-demo/assets/scenario.md). `init` creates a starter story. `list` and `preview` are read-only. Use `create` for another feature, `refresh` to reconcile edits, `run` to present or `resume` to return to a verified checkpoint.
+
+## Compare two rendered journeys
+
+Start one instance at a time with `node examples/agent-led-acceptance/server.mjs --review A` or `--review B`. Keep the operator separate from the source and answer key. Give them the URL and this brief in a fresh context.
+
+> A receptionist edits a room note. Check the experience at 320, 390 and 1280 CSS pixels. Save room note should show a check icon. A wrapped action needs at least six pixels around the text and a 44-pixel target. Cancel should clearly discard edits. Look at focus, feedback and recovery. Save a unique value, reopen it, try discarding another change and verify both outcomes. Restore the fixture. Report visible problems and user impact.
+
+A reviewer can run the [optional layout probe](../../skills/qa/afx-ui-acceptance/scripts/inspect-layout.mjs) after fonts and icons settle in an authorised Playwright page. It returns candidate positions and measurements without collecting labels or values. Inspect the screen to confirm each candidate. Restrict icon selectors to expected visible controls. The probe checks the current document, not frames, shadow roots, CSS artwork, contrast or label meaning.
+
+```js
+const issues = await page.evaluate(inspectLayout, { minTarget: 44, minPadding: 6, icons: ['#save'] });
+```
+
+<details>
+<summary>Reviewer key — keep this out of the operator's context</summary>
+
+A has an intentional two-line action, a decorative check next to text and a text-only Cancel. B omits the required graphic, uses Continue for discard and loses edits after reporting Saved. At phone widths, B also squeezes the action, draws focus over the label and covers Reopen note with feedback. Record the obstruction before resizing to reach the link. Count omissions and unsupported findings independently.
+
+</details>

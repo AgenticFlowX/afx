@@ -1,4 +1,11 @@
 {
+  "qa/afx-ui-acceptance": [
+    "scripts/inspect-layout.mjs"
+  ],
+  "qa/afx-agent-led-demo": [
+    "assets/scenario.md",
+    "assets/start.md"
+  ],
   "setup/afx-setup": [
     "scripts/setup.mjs",
     "scripts/snapshot.mjs"

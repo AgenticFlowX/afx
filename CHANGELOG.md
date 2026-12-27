@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Prepare and steer a live product walkthrough with `afx-agent-led-demo` in the optional QA pack. Sprint, Spec and Dash can preview and hand off a linked story.
+- Review visible layout, labels, usability and recovery alongside functional results. Keep unresolved findings visible across retests.
+
 ## [2.8.0] - 2026-12-26
 
 ### Added
