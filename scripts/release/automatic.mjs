@@ -9,13 +9,16 @@ import { git, preview, stable } from "./plan.mjs";
 const repo = "AgenticFlowX/afx";
 const catalog = "skills.json";
 const changes = "CHANGELOG.md";
-export function notes(text, { next, changes: entries }, date) {
+export function notes(text, { previous, next, changes: entries }, date) {
   const marker = "## [Unreleased]";
   assert(stable.test(next) && !text.includes("## [" + next.slice(1) + "]"));
-  const [intro, tail, ...extra] = text.split(marker);
-  assert(tail && !extra.length);
+  // Earlier changelogs also contain a historical Unreleased roadmap.
+  const first = text.search(/^## \[/m);
+  assert(first >= 0 && text.startsWith(marker + "\n", first));
+  const intro = text.slice(0, first);
+  const tail = text.slice(first + marker.length);
   const start = tail.search(/^## \[/m);
-  assert(start >= 0);
+  assert(start >= 0 && tail.startsWith("## [" + previous.slice(1) + "]", start));
   const curated = tail.slice(0, start).trim();
   const bullets = entries.map((entry) => "- " + entry.title).join("\n");
   assert(curated || bullets);
