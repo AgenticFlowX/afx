@@ -42,6 +42,8 @@ The action can be followed by a feature, source path or scenario. Accept plain l
 
 ## Set the pace
 
+Describe the effect on the viewer. A two-line label can be intentional. Check whether the text crowds the edges, clips or obscures a neighbour. Call out the affected action and the design rule. Label estimates as such and reserve exact pixel claims for measurements.
+
 Use the viewer’s vocabulary. Explain why the journey matters, predict the effect before a save and then show the observed result. Offer one realistic mistake and recovery, and a second role when relevant. Demonstrate an irreversible mistake before submission, then correct it. Never commit a bad record just to make a point.
 
 Respect existing `WATCH` points. In guided mode, pause on the interesting outcome and wait for a question or “continue”. In continuous mode, keep the result visible long enough to read and accept steering when supported. Always stop for permission decisions. If the viewer gives feedback, distinguish it from test results. Silence means no verdict.
