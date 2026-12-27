@@ -76,7 +76,9 @@ The generator packages each declared `SKILL.md` and only the supporting files re
 
 ## Release
 
-Releases are cut from `main`. The Claude Code marketplace output (`.claude-plugin/` + `plugins/`) is generated and **committed** — it must be rebuilt whenever `skills/`, `packs/`, or the catalog version change (CI enforces this via `.github/workflows/marketplace.yml`).
+The [release workflow](docs/releasing.md) versions eligible changes after a maintainer merges to `main`. Use a Conventional Commit title and add user-facing notes under Unreleased. Keep generated plugin output current on the source PR. The release job updates the catalog and generated versions.
+
+For manual fallback, pause automatic releases first.
 
 1. Bump `version` in `skills.json` (single source of truth for catalog + all plugin manifests)
 2. Move `## [Unreleased]` entries in `CHANGELOG.md` to the new version

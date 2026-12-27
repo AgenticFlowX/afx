@@ -1,0 +1,148 @@
+name: Release AFX
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Inspect the version, exercise CI without release writes or recover an existing tag
+        type: choice
+        required: true
+        default: preview
+        options: [preview, rehearse, resume]
+
+concurrency:
+  group: release-afx
+  cancel-in-progress: false
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  plan:
+    if: >-
+      github.repository == 'AgenticFlowX/afx' && github.ref == 'refs/heads/main' &&
+      (inputs.mode == 'preview' || inputs.mode == 'rehearse' ||
+       (github.event_name != 'workflow_dispatch' && vars.AFX_AUTO_RELEASE == 'enabled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22.21.0"
+          package-manager-cache: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release/automatic.mjs plan
+
+  stage:
+    needs: plan
+    if: github.event_name != 'workflow_dispatch' && vars.AFX_AUTO_RELEASE == 'enabled' && needs.plan.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      source: ${{ steps.prepare.outputs.source }}
+      branch: ${{ steps.prepare.outputs.branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22.21.0"
+          package-manager-cache: false
+      - id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: node scripts/release/automatic.mjs stage
+
+  qualify:
+    needs: [plan, stage]
+    if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.stage.result == 'success' || inputs.mode == 'rehearse')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: read
+    outputs:
+      checks: ${{ steps.verify.outputs.checks }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22.21.0"
+          package-manager-cache: false
+      - id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ needs.stage.outputs.source || github.sha }}
+          BRANCH: ${{ needs.stage.outputs.branch || 'main' }}
+        run: node scripts/release/automatic.mjs qualify
+
+  publish:
+    needs: [stage, qualify]
+    if: >-
+      !cancelled() && github.repository == 'AgenticFlowX/afx' && github.ref == 'refs/heads/main' &&
+      vars.AFX_AUTO_RELEASE == 'enabled' &&
+      ((needs.stage.result == 'success' && needs.qualify.result == 'success') || inputs.mode == 'resume')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+          ref: ${{ needs.stage.outputs.source || github.sha }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22.21.0"
+          package-manager-cache: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ needs.stage.outputs.source }}
+          MODE: ${{ inputs.mode == 'resume' && 'resume' || 'publish' }}
+        run: node scripts/release/automatic.mjs "$MODE"
+
+  retire:
+    needs: [stage, publish]
+    if: always() && needs.stage.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22.21.0"
+          package-manager-cache: false
+      - env:
+          BRANCH: ${{ needs.stage.outputs.branch }}
+          SOURCE: ${{ needs.stage.outputs.source }}
+        run: |
+          [[ "$BRANCH" =~ ^automation/release-[0-9]+-[0-9]+$ ]]
+          ref="refs/heads/$BRANCH"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$SOURCE"
+          git push origin ":$ref"
