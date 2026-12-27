@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-27
+
+### Fixed
+
+- Shorten the design skill so the core bundle passes validation. Run the same check in CI before the extension adopts a new release.
+
 ## [2.9.0] - 2026-12-27
 
 ### Added

@@ -47,6 +47,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Validate the core skills bundled by the extension
+        run: node skills/agenticflowx/afx-help/scripts/afx-validate.mjs skills/agenticflowx --json
       - name: Test marketplace packaging and acceptance fixture
         run: node --test --test-concurrency=1 tests/afx-*.test.mjs
       - name: Rebuild marketplace output
