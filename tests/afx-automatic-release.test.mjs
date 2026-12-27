@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { notes, pluginMetadata } from "../scripts/release/automatic.mjs";
@@ -54,6 +55,17 @@ test("rotate curated notes, preserve history and reject duplicates", () => {
   assert.equal(text, old.replace("## [Unreleased]", "## [Unreleased]\n\n## [2.10.0] - 2026-12-27"));
   assert.throws(() => notes(text, result, "2026-12-27"));
   assert.throws(() => notes("", result, "2026-12-27"));
+  assert.throws(() => notes("## [Unreleased]\n" + old, result, "2026-12-27"));
   assert(pluginMetadata("plugins/afx/.claude-plugin/plugin.json"));
   assert(!pluginMetadata("plugins/afx/skills/help/SKILL.md"));
+});
+
+test("rotate only the leading release section of the full project history", () => {
+  const text = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
+  const { version } = JSON.parse(readFileSync(new URL("../skills.json", import.meta.url)));
+  const result = plan("v" + version, version, ["fix(core): example"]);
+  const updated = notes(text, result, "2026-12-27");
+  const history = text.slice(text.indexOf("## [" + version + "]"));
+  assert(updated.endsWith(history));
+  assert(updated.includes("## [" + result.next.slice(1) + "]"));
 });
