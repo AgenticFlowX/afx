@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Compare a working save with visual defects against healthy and broken flows in the optional RoomLedger browser check.
 - Suggest a walkthrough or a focused quality check from current delivery evidence. Reuse the planning handoff and UI review template.
 - Prepare and steer a live product walkthrough with `afx-agent-led-demo` in the optional QA pack. Sprint, Spec and Dash can preview and hand off a linked story.
 - Review visible layout, labels, usability and recovery alongside functional results. Keep unresolved findings visible across retests.

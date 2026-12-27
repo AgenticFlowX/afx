@@ -89,12 +89,15 @@ for (const broken of [false, true]) {
     });
 }
 
-for (const variant of ['A', 'B']) {
+for (const variant of ['A', 'B', 'C']) {
   test('review ' + variant + ' exposes a matched mobile journey', { timeout: 10000 }, async t => {
     const { url } = await start(t, ['--review', variant]);
     const initial = await (await fetch(url)).text();
     assert.match(initial, /Save room note/);
-    assert.equal(initial.includes('<svg'), variant === 'A');
+    assert.match(initial, /<nav[^>]*>.*href="#note"/);
+    assert.equal(initial.includes('href="#note"><svg'), variant !== 'C');
+    assert.equal(initial.includes('id="save"><svg'), variant !== 'B');
+    assert.equal(initial.includes('#save { padding: 0'), variant !== 'A');
     assert.equal(initial.includes('>Continue<'), variant === 'B');
     const response = await fetch(new URL('save', url), {
       method: 'POST', headers: { origin: new URL(url).origin },
@@ -103,6 +106,6 @@ for (const variant of ['A', 'B']) {
     const receipt = await response.text();
     assert.match(receipt, /Saved/);
     assert.equal(receipt.includes('class="message"'), variant === 'B');
-    assert.equal((await (await fetch(url)).text()).includes('Room facing the park'), variant === 'A');
+    assert.equal((await (await fetch(url)).text()).includes('Room facing the park'), variant !== 'B');
   });
 }

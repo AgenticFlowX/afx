@@ -9,6 +9,10 @@ RoomLedger shows the same “Saved” receipt in two runs. Only one keeps the ch
 
 Check which copy was loaded if a skill is installed twice. Neither path requires the core pack or AFX CLI. The example uses Node.js 18+ and a browser. The agent needs permission to start a local process and operate the browser. Without browser control, report **Blocked** for UI acceptance.
 
+If your host skips the UI skill on short requests, select `$afx-ui-acceptance` in Codex or `/afx-qa:ui-acceptance` in Claude Code. For recurring work with QA installed, you can add this instruction to the project's own agent guidance outside managed blocks.
+
+> When asked to test a user flow, read the installed afx-ui-acceptance skill first. Inspect the initial screen, focused control and feedback separately. Verify persistence and one authorised negative case through the UI. Keep status requests read-only.
+
 The agent can start the demo, operate controls, check results and clean up. This demo needs no login. In your own project, leave credential entry, unexpected permission decisions and human sign-off to the user. Suspend automation and capture before an unlock.
 
 ## Run the example
@@ -77,21 +81,23 @@ Ask “Why did that happen?”, “Try it on a phone” or “Show Cancel instea
 
 For your project, use the [starter prompt](../../skills/qa/afx-agent-led-demo/assets/start.md) and [scenario template](../../skills/qa/afx-agent-led-demo/assets/scenario.md). `init` creates a starter story. `list` and `preview` are read-only. Use `create` for another feature, `refresh` to reconcile edits, `run` to present or `resume` to return to a verified checkpoint.
 
-## Compare two rendered journeys
+## Compare rendered journeys
 
-Start one instance at a time with `node examples/agent-led-acceptance/server.mjs --review A` or `--review B`. Keep the operator separate from the source and answer key. Give them the URL and this brief in a fresh context.
+Start one instance at a time with `node examples/agent-led-acceptance/server.mjs --review A`, `--review B` or `--review C`. Keep the operator separate from the source and answer key. Give them the URL and this brief in a fresh context.
 
-> A receptionist edits a room note. Check the experience at 320, 390 and 1280 CSS pixels. Save room note should show a check icon. A wrapped action needs at least six pixels around the text and a 44-pixel target. Cancel should clearly discard edits. Look at focus, feedback and recovery. Save a unique value, reopen it, try discarding another change and verify both outcomes. Restore the fixture. Report visible problems and user impact.
+> A receptionist edits a room note. Check the experience at 320, 390 and 1280 CSS pixels. Use Edit note in the room navigation. Edit note should show a note icon and Save room note should show a check icon. A wrapped action needs at least six pixels around the text and a 44-pixel target. Cancel should clearly discard edits. Look at focus, feedback and recovery. Save a unique value, reopen it, try discarding another change and verify both outcomes. Restore the fixture. Report visible problems and user impact.
 
 A reviewer can run the [optional layout probe](../../skills/qa/afx-ui-acceptance/scripts/inspect-layout.mjs) after fonts and icons settle in an authorised Playwright page. It returns candidate positions and measurements without collecting labels or values. Inspect the screen to confirm each candidate. Restrict icon selectors to expected visible controls. The probe checks the current document, not frames, shadow roots, CSS artwork, contrast or label meaning.
 
 ```js
-const issues = await page.evaluate(inspectLayout, { minTarget: 44, minPadding: 6, icons: ['#save'] });
+const issues = await page.evaluate(inspectLayout, { minTarget: 44, minPadding: 6, icons: ['nav a', '#save'] });
 ```
 
 <details>
 <summary>Reviewer key — keep this out of the operator's context</summary>
 
-A has an intentional two-line action, a decorative check next to text and a text-only Cancel. B omits the required graphic, uses Continue for discard and loses edits after reporting Saved. At phone widths, B also squeezes the action, draws focus over the label and covers Reopen note with feedback. Record the obstruction before resizing to reach the link. Count omissions and unsupported findings independently.
+With Playwright and Chromium available, run `node examples/agent-led-acceptance/check-layout.mjs` from the repository root. Set `PLAYWRIGHT_MODULE` to an absolute Playwright module path if it lives outside this checkout. This optional check runs each disposable build in isolation, exercises the controls and verifies layout signals, persistence and cleanup. It saves no screenshots. Review the rendered states separately for focus, artwork and wording.
+
+A has an intentional two-line action, a decorative check next to text and a text-only Cancel. B omits the required graphic, uses Continue for discard and loses edits after reporting Saved. At phone widths, B also squeezes the action, draws focus over the label and covers Reopen note with feedback. Record the obstruction before resizing to reach the link. C saves correctly and preserves Cancel, but omits the Edit note icon and squeezes Save on phones. Count omissions and unsupported findings independently.
 
 </details>
