@@ -74,3 +74,26 @@ jobs:
           for plugin in plugins/*; do
             claude plugin validate "$plugin" --strict
           done
+
+  roomledger:
+    name: RoomLedger browser QA
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/roomledger" --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/roomledger/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: Check layout, recovery and saved data
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/roomledger/node_modules/playwright
+        run: node examples/agent-led-acceptance/check-layout.mjs

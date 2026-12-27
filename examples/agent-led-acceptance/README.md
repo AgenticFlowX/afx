@@ -83,6 +83,8 @@ For your project, use the [starter prompt](../../skills/qa/afx-agent-led-demo/as
 
 ## Compare rendered journeys
 
+The marketplace workflow runs **RoomLedger browser QA** on relevant pull requests and pushes to main. Chromium checks the editor at 320, 390 and 1280 CSS pixels, then exercises Save, Reopen and discard. A failed assertion means the observed behaviour differs from the fixture contract. Reviewers still need to inspect wording, artwork and usability. CI uses synthetic data and requires no model account.
+
 Start one instance at a time with `node examples/agent-led-acceptance/server.mjs --review A`, `--review B` or `--review C`. Keep the operator separate from the source and answer key. Give them the URL and this brief in a fresh context.
 
 > A receptionist edits a room note. Check the experience at 320, 390 and 1280 CSS pixels. Use Edit note in the room navigation. Edit note should show a note icon and Save room note should show a check icon. A wrapped action needs at least six pixels around the text and a 44-pixel target. Cancel should clearly discard edits. Look at focus, feedback and recovery. Save a unique value, reopen it, try discarding another change and verify both outcomes. Restore the fixture. Report visible problems and user impact.

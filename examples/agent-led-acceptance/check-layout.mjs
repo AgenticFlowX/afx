@@ -33,6 +33,17 @@ try {
       for (const width of [1280, 390, 320]) {
         await page.setViewportSize({ width, height: 700 });
         await field.click();
+        const focus = await field.evaluate(input => {
+          const style = getComputedStyle(input);
+          const outlineTop = input.getBoundingClientRect().top -
+            parseFloat(style.outlineOffset) - parseFloat(style.outlineWidth);
+          return {
+            visible: input.matches(':focus') && parseFloat(style.outlineWidth) > 0,
+            overlapsLabel: outlineTop < input.labels[0].getBoundingClientRect().bottom
+          };
+        });
+        assert.deepEqual(focus, { visible: true, overlapsLabel: v === 'B' && width < 400 },
+          `Review ${v} at ${width}px: Room note focus`);
         const flags = await page.evaluate(inspectLayout, {
           minTarget: 44,
           minPadding: 6,
