@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-27
+
 ### Added
 
 - Run RoomLedger browser checks in CI to catch regressions in layout, focus, recovery and saved data. The same checks can run locally with Playwright.
